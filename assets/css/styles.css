@@ -32,3 +32,53 @@ body{background:var(--paper);color:var(--ink)}
 @media(prefers-reduced-motion:no-preference){
  .btn,.photo img,.filters button{transition-duration:.25s}
 }
+
+
+/* MAILEY · Navidad elegante: presentación visual solamente */
+:root{
+ --wine:#183b31;--wine-2:#2b5547;--ruby:#843746;--gold:#b99a5b;--gold-light:#e4d4a8;
+ --cream:#f3eee3;--paper:#fbf9f3;--sand:#e5dcc9;--ink:#282a25;--muted:#746f63;--line:#e5ddcf;
+}
+body{background:var(--paper);color:var(--ink)}
+.eyebrow,.cat{color:#9a7841}
+.site-header{background:rgba(251,249,243,.96);border-bottom-color:#d9ceb8}
+.hero{background:linear-gradient(118deg,#e7eadf 0%,#f6f2e8 53%,#e8dfce 100%)}
+.hero-gallery figure{background:#e4e0d4}
+.gallery-stamp{background:var(--wine);border-color:var(--gold-light);color:#fbf5e8}
+.section-heading h2 em,.hero h2 em,.contact h2 em{color:var(--ruby)}
+.collection{background:linear-gradient(180deg,#fbf9f3 0%,#f5f1e7 100%)}
+.filters button.active,.filters button:hover{background:var(--wine);border-color:var(--wine)}
+.btn-gold{background:var(--wine);border-color:var(--gold-light);color:#fffaf0}
+.btn-gold:hover,.btn-wine:hover{background:var(--wine-2)}
+.brand-story{background:linear-gradient(115deg,#183b31,#274d40);color:#fbf5e8}
+.brand-story h2 em{color:var(--gold-light)}
+.contact{background:#f0ecdf}
+.site-footer{background:#182c25;color:#eee5d3}
+.photo{background:#ece9de;border:1px solid #d7c79f;box-shadow:inset 0 0 0 3px rgba(255,253,246,.72)}
+.product{position:relative;padding:7px 7px 2px;background:linear-gradient(160deg,rgba(247,244,235,.9),rgba(255,253,248,.7));border:1px solid #e5dece;}
+.product::before{content:"✦";position:absolute;top:12px;right:14px;z-index:2;color:#c0a365;font-size:13px;line-height:1;pointer-events:none;text-shadow:0 1px 4px #fff;}
+.product:hover{border-color:#cdb77f;box-shadow:0 12px 28px rgba(34,55,43,.08)}
+.product .meta{padding:13px 3px 10px}
+.name{color:var(--wine)}
+.modal{background:radial-gradient(ellipse at center,rgba(42,71,58,.82),rgba(17,32,26,.94))}
+.modal #detail{position:relative;border:1px solid #c8ad70;box-shadow:0 24px 70px rgba(8,18,13,.35),inset 0 0 0 5px rgba(255,255,255,.38);background:linear-gradient(135deg,#fffdf7 0%,#f7f3e8 100%);}
+.modal #detail::before,.modal #detail::after{position:absolute;top:8px;z-index:1;color:#bd9b57;font-size:14px;pointer-events:none}
+.modal #detail::before{content:"✦";left:11px}
+.modal #detail::after{content:"✧";right:11px}
+.detail-gallery{position:relative;padding:10px;background:linear-gradient(145deg,#ececdf,#f8f3e6);border:1px solid #e0d3b2}
+.detail-image{background:#f4f0e6}
+.detail-info{position:relative;padding:10px 4px}
+.detail-info .eyebrow{color:#9a7841}
+.detail-info::after{content:"✦  Un detalle especial para regalar  ✦";display:block;margin-top:18px;color:#897344;font:italic 12px var(--serif);letter-spacing:.3px}
+.detail-info h2{color:var(--wine)}
+.detail-price{color:var(--ruby)}
+.availability{color:#4e7259}
+#close:hover{color:var(--gold-light)}
+@media(max-width:620px){
+ .site-header nav{background:var(--paper)}
+ .product{padding:5px 5px 1px}
+ .product::before{top:9px;right:11px;font-size:11px}
+ .modal #detail{border-width:1px;padding:16px;gap:13px}
+ .detail-gallery{padding:7px}
+ .detail-info::after{margin-top:12px;font-size:11px}
+}
