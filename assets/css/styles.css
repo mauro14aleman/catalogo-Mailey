@@ -82,3 +82,48 @@ body{background:var(--paper);color:var(--ink)}
  .detail-gallery{padding:7px}
  .detail-info::after{margin-top:12px;font-size:11px}
 }
+
+/* MAILEY · Navidad visible: verde bosque, rojo granate y dorado */
+.site-header{border-top:4px solid #173d31;border-bottom:2px solid #a52a3b;box-shadow:0 5px 18px rgba(25,53,42,.08)}
+.hero{position:relative;background:linear-gradient(122deg,#153d31 0%,#205342 58%,#713340 100%);color:#fff8eb}
+.hero::before{content:"";position:absolute;z-index:1;top:0;left:0;right:0;height:24px;pointer-events:none;background:radial-gradient(circle at 12px 12px,#c23547 0 4px,transparent 4.8px),radial-gradient(circle at 41px 12px,#dfc27d 0 3px,transparent 3.8px),radial-gradient(circle at 70px 12px,#f5eee0 0 2px,transparent 2.8px);background-size:88px 24px;border-bottom:1px solid rgba(230,207,151,.42)}
+.hero .eyebrow,.hero .hero-note{color:#ead49e}
+.hero h2,.hero-copy>p:not(.eyebrow){color:#fff9ee}
+.hero h2 em,.section-heading h2 em,.contact h2 em{color:#e3c574}
+.hero-copy>p:not(.eyebrow){color:#eee6d9}
+.hero-gallery figure{border:1px solid rgba(231,207,147,.8);box-shadow:0 12px 34px rgba(8,25,18,.24)}
+.gallery-stamp{background:#9d293b;border-color:#e2c676;box-shadow:0 5px 18px rgba(14,32,24,.24)}
+.collection{background:linear-gradient(180deg,#fbf8ee 0%,#f1eadb 100%);border-top:4px solid #b28b47;position:relative}
+.collection .section-heading h2{color:#183d31}
+.collection .section-heading .eyebrow{color:#a42b3b}
+.filters button{border-color:#d9c9a8;color:#5f5a4f;background:#fffdf8}
+.filters button.active,.filters button:hover{background:#9f293b;border-color:#9f293b;color:#fff8ea}
+.product{border-color:#d6bd7e;background:#fffdf8;box-shadow:0 5px 18px rgba(36,51,38,.055)}
+.product::before{content:"✦";color:#a52a3b;text-shadow:0 1px 3px #fff}
+.product::after{content:"";position:absolute;z-index:2;top:7px;left:7px;width:26px;height:26px;border-top:1px solid #b8954f;border-left:1px solid #b8954f;pointer-events:none}
+.photo{border-color:#d6bd7e}
+.cat{color:#9a283a}
+.brand-story{background:linear-gradient(120deg,#173d31 0%,#22513f 68%,#6b2d3a 100%);border-top:4px solid #c0a05c}
+.brand-story .eyebrow{color:#e4cc91}
+.brand-story h2 em{color:#e6c878}
+.story-mark{border-color:#e2c474;color:#e2c474;box-shadow:inset 0 0 0 5px rgba(226,196,116,.08)}
+.contact{background:linear-gradient(135deg,#8f2638 0%,#a3313b 52%,#72303a 100%);color:#fff8ee;border-top:4px solid #d1ae64}
+.contact .eyebrow{color:#f0d995}
+.contact h2,.contact h2 em{color:#fff8ee}
+.contact>p:not(.eyebrow){color:#f1e6dc}
+.contact .btn-gold{background:#183d31;border-color:#e4c879;color:#fff8ea}
+.contact .btn-outline{border-color:#f0d995;color:#fff8ee}
+.site-footer{background:#142e26;border-top:3px solid #b28b47}
+.modal{background:radial-gradient(ellipse at center,rgba(32,83,62,.92),rgba(12,31,24,.97))}
+.modal #detail{border:2px solid #b8944c;box-shadow:0 24px 70px rgba(8,18,13,.42),inset 0 0 0 5px rgba(158,41,58,.11);background:linear-gradient(135deg,#fffdf7 0%,#f5eedf 100%)}
+.modal #detail::before,.modal #detail::after{color:#a62d3e}
+.detail-gallery{background:linear-gradient(145deg,#e5eadf,#f7eedb);border-color:#cfb66e}
+.detail-info::after{content:"✦  Un regalo especial para esta Navidad  ✦";color:#9a293b}
+.detail-price{color:#a1263b}
+.btn-wine{background:#9c293b;color:#fff9ee;border:1px solid #d5b870}
+.btn-wine:hover{background:#7e1f30}
+@media(max-width:620px){
+ .hero{background:linear-gradient(150deg,#153d31 0%,#205342 62%,#713340 100%)}
+ .product{border-color:#d6bd7e}
+ .contact .btn-outline{background:rgba(255,255,255,.07)}
+}
