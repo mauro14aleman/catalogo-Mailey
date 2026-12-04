@@ -130,27 +130,27 @@ body{background:var(--paper);color:var(--ink)}
 
 /* Adornos de temporada: recursos PNG sobre las zonas de respiro del diseño */
 .holiday-decoration{position:absolute;display:block;pointer-events:none;user-select:none;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(8,28,20,.15))}
-.hero>.holiday-decoration--hero{z-index:0;top:-10px;right:1.4%;width:clamp(125px,17vw,220px);height:190px;opacity:.78}
+.hero>.holiday-decoration--hero{z-index:0;top:0;left:0;right:auto;width:clamp(110px,14vw,180px);height:145px;opacity:.36}
 .hero-copy,.hero-gallery{position:relative;z-index:1}
 .collection{overflow:hidden}
-.collection>.holiday-decoration--collection{top:0;right:1.5%;z-index:0;width:clamp(130px,18vw,220px);height:170px;opacity:.38}
+.collection>.holiday-decoration--collection{top:0;left:0;right:auto;z-index:0;width:clamp(110px,14vw,180px);height:145px;opacity:.24}
 .collection>.section-heading,.collection>.catalog-toolbar,.collection>#count,.collection>#products{position:relative;z-index:1}
 .brand-story{position:relative;overflow:hidden}
-.brand-story>.holiday-decoration--story{top:8px;right:1.5%;z-index:0;width:90px;height:calc(100% - 16px);opacity:.26}
+.brand-story>.holiday-decoration--story{top:8px;left:.5%;right:auto;z-index:0;width:72px;height:calc(100% - 16px);opacity:.20}
 .brand-story>*:not(.holiday-decoration){position:relative;z-index:1}
 .contact{position:relative;overflow:hidden}
-.contact>.holiday-decoration--contact{top:0;left:0;z-index:0;width:clamp(95px,15vw,175px);height:100%;opacity:.28}
+.contact>.holiday-decoration--contact{top:6%;left:0;z-index:0;width:clamp(75px,10vw,120px);height:88%;opacity:.20}
 .contact>*:not(.holiday-decoration){position:relative;z-index:1}
 .site-footer{position:relative;overflow:hidden}
-.site-footer>.holiday-decoration--footer{right:10px;bottom:28px;z-index:0;width:180px;height:125px;opacity:.18}
+.site-footer>.holiday-decoration--footer{left:0;right:auto;top:0;bottom:auto;z-index:0;width:clamp(100px,12vw,140px);height:100px;opacity:.10}
 .site-footer>*:not(.holiday-decoration){position:relative;z-index:1}
-.modal>.holiday-decoration--modal{position:fixed;top:16px;right:18px;z-index:1;width:clamp(140px,18vw,230px);height:155px;opacity:.72}
+.modal>.holiday-decoration--modal{position:fixed;top:16px;left:18px;right:auto;z-index:1;width:clamp(140px,18vw,230px);height:155px;opacity:.72}
 .modal>button{z-index:2}
 @media(max-width:620px){
- .hero>.holiday-decoration--hero{top:0;right:-10px;width:130px;height:110px;opacity:.5}
- .collection>.holiday-decoration--collection{right:-25px;width:130px;height:105px;opacity:.26}
- .brand-story>.holiday-decoration--story{right:-18px;width:70px;opacity:.19}
- .contact>.holiday-decoration--contact{left:-28px;width:100px;opacity:.18}
- .site-footer>.holiday-decoration--footer{right:4px;bottom:78px;width:115px;height:80px;opacity:.12}
- .modal>.holiday-decoration--modal{top:8px;right:2px;width:85px;height:80px;opacity:.45}
+ .hero>.holiday-decoration--hero{top:0;left:-10px;right:auto;width:115px;height:95px;opacity:.25}
+ .collection>.holiday-decoration--collection{left:-25px;right:auto;width:115px;height:95px;opacity:.20}
+ .brand-story>.holiday-decoration--story{left:-15px;right:auto;width:60px;opacity:.15}
+ .contact>.holiday-decoration--contact{left:-15px;width:82px;opacity:.14}
+ .site-footer>.holiday-decoration--footer{left:0;right:auto;bottom:78px;width:100px;height:70px;opacity:.08}
+ .modal>.holiday-decoration--modal{top:8px;left:2px;right:auto;width:85px;height:80px;opacity:.45}
 }
