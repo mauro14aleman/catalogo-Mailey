@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#183b31">
-  <meta name="description" content="Prepara tu prueba virtual MAILEY: elige una prenda o accesorio y carga una fotografía.">
+  <meta name="description" content="Prueba prendas y joyas MAILEY sobre tu propia fotografía. Ajusta y guarda tu composición directamente en tu dispositivo.">
   <title>Probador virtual | MAILEY</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css?v=mailey-holiday-4">
-  <link rel="stylesheet" href="assets/css/try-on.css?v=1">
+  <link rel="stylesheet" href="assets/css/try-on.css?v=2">
 </head>
 <body class="tryon-page">
   <header class="site-header">
@@ -22,16 +22,16 @@
   <main class="tryon-main">
     <section class="tryon-intro">
       <p class="eyebrow">MAILEY · EXPERIENCIA VIRTUAL</p>
-      <h1>Tu estilo,<br><em>antes de elegir.</em></h1>
-      <p>Selecciona una pieza de nuestra colección y prepara tu fotografía para la experiencia de probador virtual.</p>
-      <div class="tryon-promise"><span>✦</span> Tus fotografías permanecen en este dispositivo durante esta etapa de preparación.</div>
+      <h1>Tu estilo,<br><em>a tu manera.</em></h1>
+      <p>Combina una fotografía tuya con una pieza de nuestra colección. Ajusta su posición y guarda tu composición.</p>
+      <div class="tryon-promise"><span>✦</span> La composición se realiza en tu navegador. Tu fotografía no se envía a MAILEY.</div>
     </section>
 
-    <section class="tryon-workspace" aria-label="Preparar prueba virtual">
+    <section class="tryon-workspace" aria-label="Probador virtual MAILEY">
       <div class="tryon-steps">
         <span class="step-active"><b>01</b> Elige tu pieza</span>
         <span><b>02</b> Sube tu foto</span>
-        <span><b>03</b> Vista virtual</span>
+        <span><b>03</b> Ajusta y guarda</span>
       </div>
 
       <div class="tryon-columns">
@@ -49,8 +49,8 @@
 
         <section class="tryon-panel photo-panel">
           <div class="panel-title"><span class="panel-number">02</span><div><p class="eyebrow">TU FOTOGRAFÍA</p><h2>Prepara tu imagen</h2></div></div>
-          <div class="photo-guidance" id="photoGuidance">Para ropa, utiliza una foto de cuerpo completo, de frente, con buena iluminación y prendas ajustadas o sencillas.</div>
-          <label class="upload-zone" for="personPhoto">
+          <div class="photo-guidance" id="photoGuidance">Para ropa, utiliza una foto de cuerpo completo, de frente y con buena iluminación.</div>
+          <label class="upload-zone" for="personPhoto" id="uploadZone">
             <input id="personPhoto" type="file" accept="image/jpeg,image/png,image/webp">
             <span class="upload-icon">＋</span>
             <strong>Seleccionar fotografía</strong>
@@ -61,15 +61,40 @@
             <button id="removePhoto" type="button" class="remove-photo">Quitar fotografía</button>
           </div>
           <label class="privacy-check"><input id="photoConsent" type="checkbox"> Confirmo que tengo permiso para utilizar esta fotografía.</label>
-          <div class="tryon-note"><strong>Privacidad primero.</strong><br>En esta primera etapa la fotografía solo se previsualiza en tu navegador. No se envía ni se almacena en MAILEY.</div>
+          <div class="tryon-note"><strong>Privacidad primero.</strong><br>Tu foto se procesa localmente en este navegador. No se carga a un servidor ni se guarda en MAILEY.</div>
         </section>
       </div>
 
-      <section class="tryon-result">
-        <div><p class="eyebrow">03 · TU EXPERIENCIA</p><h2>Tu prueba virtual comienza aquí.</h2><p>Estamos preparando el motor de inteligencia artificial para combinar tu fotografía con la pieza seleccionada, conservando los detalles originales del producto.</p></div>
-        <div class="result-status"><span class="status-dot"></span><strong>Preparación disponible</strong><small>Motor de IA: siguiente fase de integración</small></div>
+      <section class="editor-section" aria-label="Editor de composición">
+        <div class="editor-heading">
+          <div><p class="eyebrow">03 · COMPOSICIÓN</p><h2>Coloca tu pieza</h2><p>Arrastra el producto sobre la fotografía. Usa los controles para afinar el resultado.</p></div>
+          <span class="editor-local-tag">Edición local</span>
+        </div>
+        <div class="editor-stage" id="editorStage">
+          <div class="editor-placeholder" id="editorPlaceholder"><span>✦</span><strong>Tu composición aparecerá aquí</strong><small>Selecciona un producto y carga una fotografía para comenzar.</small></div>
+          <canvas id="tryonCanvas" class="hidden" aria-label="Fotografía con producto MAILEY superpuesto"></canvas>
+        </div>
+        <div class="editor-controls" id="editorControls">
+          <div class="control-group">
+            <label for="scaleControl">Tamaño <output id="scaleValue">100%</output></label>
+            <input id="scaleControl" type="range" min="5" max="100" value="30" step="1" disabled>
+          </div>
+          <div class="control-group">
+            <label for="rotateControl">Rotación <output id="rotateValue">0°</output></label>
+            <input id="rotateControl" type="range" min="-180" max="180" value="0" step="1" disabled>
+          </div>
+          <div class="control-group">
+            <label for="opacityControl">Opacidad <output id="opacityValue">100%</output></label>
+            <input id="opacityControl" type="range" min="10" max="100" value="100" step="1" disabled>
+          </div>
+          <div class="editor-actions">
+            <button type="button" class="editor-button" id="resetPlacement" disabled>Restablecer</button>
+            <button type="button" class="editor-button editor-primary" id="downloadResult" disabled>↓ Guardar imagen</button>
+          </div>
+        </div>
+        <p id="tryonMessage" class="tryon-message" role="status" aria-live="polite">Selecciona una pieza y carga tu fotografía para comenzar.</p>
+        <p class="editor-disclaimer">Esta versión superpone la fotografía del producto. Para un acabado más limpio, utiliza imágenes de producto con fondo transparente (PNG). La colocación es manual y no representa una prueba de ajuste o talla real.</p>
       </section>
-      <p id="tryonMessage" class="tryon-message" role="status" aria-live="polite">Selecciona una pieza y carga tu fotografía para preparar tu experiencia.</p>
     </section>
   </main>
 
@@ -78,6 +103,6 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="assets/js/supabase-config.js"></script>
   <script src="assets/js/products.js"></script>
-  <script src="assets/js/try-on.js?v=1"></script>
+  <script src="assets/js/try-on.js?v=2"></script>
 </body>
 </html>
