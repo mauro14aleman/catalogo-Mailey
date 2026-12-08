@@ -2,7 +2,7 @@
   "use strict";
   const $ = id => document.getElementById(id);
   const fallback = window.MAILEY_PRODUCTS || [];
-  const state = { products:fallback.map(normalize), mode:"Moda", selected:null, photo:null, photoUrl:null, productImage:null, x:.5, y:.55, scale:.3, rotation:0, opacity:1, dragging:false, pointer:null, baseWidth:0, baseHeight:0 };
+  const state = { products:fallback.map(normalize), mode:"Moda", selected:null, photo:null, photoUrl:null, productImage:null, consent:false, blend:"source-over", x:.5, y:.55, scale:.3, rotation:0, opacity:1, dragging:false, pointer:null, baseWidth:0, baseHeight:0 };
   const canvas = $("tryonCanvas");
   const ctx = canvas.getContext("2d");
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -55,8 +55,8 @@
     updateControls();
   }
   function updateControls(){
-    const ready=!!(state.photo&&state.productImage);
-    ["scaleControl","rotateControl","opacityControl","resetPlacement","downloadResult"].forEach(id=>$(id).disabled=!ready);
+    const ready=!!(state.photo&&state.productImage&&state.consent);
+    ["scaleControl","rotateControl","opacityControl","blendControl","resetPlacement","downloadResult"].forEach(id=>$(id).disabled=!ready||!state.consent);
     $("scaleValue").textContent=Math.round(state.scale*100)+"%";
     $("rotateValue").textContent=Math.round(state.rotation)+"°";
     $("opacityValue").textContent=Math.round(state.opacity*100)+"%";
@@ -70,7 +70,7 @@
     draw();
   }
   function draw(){
-    if(!state.photo){canvas.classList.add("hidden");$("editorPlaceholder").classList.remove("hidden");updateControls();return;}
+    if(!state.photo || !state.consent){canvas.classList.add("hidden");$("editorPlaceholder").classList.remove("hidden");$("editorPlaceholder").querySelector("strong").textContent=!state.photo?"Tu composición aparecerá aquí":"Confirma el permiso de uso de la fotografía";$("editorPlaceholder").querySelector("small").textContent=!state.photo?"Selecciona un producto y carga una fotografía para comenzar.":"Marca la casilla de autorización para habilitar la composición local.";updateControls();return;}
     canvas.classList.remove("hidden");$("editorPlaceholder").classList.add("hidden");
     if(!canvas.width||!canvas.height)resizeCanvas();
     ctx.clearRect(0,0,canvas.width,canvas.height);
@@ -83,7 +83,7 @@
       ctx.translate(canvas.width*state.x,canvas.height*state.y);
       ctx.rotate(state.rotation*Math.PI/180);
       ctx.globalAlpha=state.opacity;
-      ctx.globalCompositeOperation="multiply";
+      ctx.globalCompositeOperation=state.blend;
       ctx.drawImage(img,-width/2,-height/2,width,height);
       ctx.restore();
     }
@@ -98,7 +98,7 @@
       if(state.photoUrl)URL.revokeObjectURL(state.photoUrl);
       state.photoUrl=url;state.photo=img;
       $("photoPreview").src=url;$("photoPreviewWrap").classList.remove("hidden");$("uploadZone").classList.add("hidden");
-      resizeCanvas();setMessage(state.productImage?"Fotografía lista. Arrastra el producto para ajustar su posición.":"Fotografía cargada localmente. Ahora selecciona un producto.");
+      resizeCanvas();setMessage(state.consent?(state.productImage?"Fotografía lista. Arrastra el producto para ajustar su posición.":"Fotografía cargada localmente. Ahora selecciona un producto."):"Fotografía cargada localmente. Confirma el permiso para habilitar la composición.");
       updateControls();
     };
     img.onerror=()=>{URL.revokeObjectURL(url);setMessage("No fue posible abrir esta fotografía.");};
@@ -130,14 +130,16 @@
   $("personPhoto").addEventListener("change",event=>loadPhoto(event.target.files&&event.target.files[0]));
   $("removePhoto").addEventListener("click",()=>{
     if(state.photoUrl)URL.revokeObjectURL(state.photoUrl);
-    state.photoUrl=null;state.photo=null;$("photoPreview").removeAttribute("src");$("photoPreviewWrap").classList.add("hidden");$("uploadZone").classList.remove("hidden");$("personPhoto").value="";draw();setMessage("Fotografía retirada del editor.");
+    state.photoUrl=null;state.photo=null;state.consent=$("photoConsent").checked=false;$("photoPreview").removeAttribute("src");$("photoPreviewWrap").classList.add("hidden");$("uploadZone").classList.remove("hidden");$("personPhoto").value="";draw();setMessage("Fotografía retirada del editor.");
   });
   $("scaleControl").addEventListener("input",event=>{state.scale=Number(event.target.value)/100;draw();});
   $("rotateControl").addEventListener("input",event=>{state.rotation=Number(event.target.value);draw();});
   $("opacityControl").addEventListener("input",event=>{state.opacity=Number(event.target.value)/100;draw();});
+  $("blendControl").addEventListener("change",event=>{state.blend=event.target.value;draw();});
+  $("photoConsent").addEventListener("change",event=>{state.consent=event.target.checked;draw();setMessage(state.consent?"Autorización confirmada. Ya puedes componer tu fotografía.":"Composición pausada: confirma que tienes permiso para utilizar la fotografía.");});
   $("resetPlacement").addEventListener("click",()=>{if(!state.productImage)return;setDefaultPlacement();draw();setMessage("Posición restablecida.");});
-  canvas.addEventListener("pointerdown",event=>{
-    if(!state.productImage||!state.photo)return;
+  canvas.addEventListener("keydown",event=>{\n    if(!state.productImage||!state.photo||!state.consent)return;\n    const step=event.shiftKey?.02:.005;\n    if(event.key==="ArrowLeft")state.x=Math.max(0,state.x-step);\n    else if(event.key==="ArrowRight")state.x=Math.min(1,state.x+step);\n    else if(event.key==="ArrowUp")state.y=Math.max(0,state.y-step);\n    else if(event.key==="ArrowDown")state.y=Math.min(1,state.y+step);\n    else if(event.key==="+"||event.key==="=")state.scale=Math.min(1,state.scale+.02);\n    else if(event.key==="-")state.scale=Math.max(.05,state.scale-.02);\n    else if(event.key.toLowerCase()==="r")state.rotation=(state.rotation+5)%360;\n    else return;\n    event.preventDefault();$("scaleControl").value=Math.round(state.scale*100);$("rotateControl").value=state.rotation;draw();\n  });\n  canvas.tabIndex=0;\n  canvas.addEventListener("pointerdown",event=>{
+    if(!state.productImage||!state.photo||!state.consent)return;
     state.dragging=true;state.pointer={x:event.clientX,y:event.clientY};canvas.setPointerCapture(event.pointerId);
   });
   canvas.addEventListener("pointermove",event=>{
