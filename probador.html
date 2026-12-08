@@ -61,7 +61,7 @@
             <button id="removePhoto" type="button" class="remove-photo">Quitar fotografía</button>
           </div>
           <label class="privacy-check"><input id="photoConsent" type="checkbox"> Confirmo que tengo permiso para utilizar esta fotografía. Es necesario aceptar para componerla.</label>
-          <div class="tryon-note"><strong>Privacidad primero.</strong><br>Tu foto se procesa localmente en este navegador. No se carga a un servidor ni se guarda en MAILEY.</div>
+          <div class="tryon-note"><strong>Privacidad primero.</strong><br>Tu fotografía se analiza y compone localmente. No se envía a un servidor de MAILEY. MediaPipe puede enviar métricas técnicas de uso; consulta su aviso de privacidad.</div>
         </section>
       </div>
 
@@ -92,6 +92,7 @@
             <select id="blendControl" disabled><option value="source-over">Normal · PNG transparente</option><option value="multiply">Multiplicar · fondo claro</option></select>
           </div>
           <div class="editor-actions">
+            <button type="button" class="editor-button editor-ai" id="autoPosition" disabled>✦ Ajustar con IA</button>
             <button type="button" class="editor-button" id="resetPlacement" disabled>Restablecer</button>
             <button type="button" class="editor-button editor-primary" id="downloadResult" disabled>↓ Guardar imagen</button>
           </div>
@@ -107,6 +108,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="assets/js/supabase-config.js"></script>
   <script src="assets/js/products.js"></script>
-  <script src="assets/js/try-on.js?v=2"></script>
+  <script src="assets/js/try-on.js?v=3"></script>
+  <script type="module" src="assets/js/try-on-vision.js?v=1"></script>
 </body>
 </html>
