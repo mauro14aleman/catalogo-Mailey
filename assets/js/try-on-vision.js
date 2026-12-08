@@ -23,16 +23,10 @@ async function getDetector(kind) {
   if (detectors.has(kind)) return detectors.get(kind);
   const promise = (async () => {
     visionFileset ||= await FilesetResolver.forVisionTasks(WASM);
-    const options = {
-      baseOptions: {modelAssetPath:MODEL[kind]},
-      runningMode:"IMAGE",
-      numFaces:1,
-      numHands:1,
-      numPoses:1
-    };
-    if (kind === "pose") return PoseLandmarker.createFromOptions(visionFileset, options);
-    if (kind === "hand") return HandLandmarker.createFromOptions(visionFileset, options);
-    return FaceLandmarker.createFromOptions(visionFileset, options);
+    const common = {baseOptions:{modelAssetPath:MODEL[kind]},runningMode:"IMAGE"};
+    if (kind === "pose") return PoseLandmarker.createFromOptions(visionFileset,{...common,numPoses:1});
+    if (kind === "hand") return HandLandmarker.createFromOptions(visionFileset,{...common,numHands:1});
+    return FaceLandmarker.createFromOptions(visionFileset,{...common,numFaces:1});
   })();
   detectors.set(kind, promise);
   try { return await promise; }
