@@ -10,7 +10,8 @@ Esta fase implementa un editor de composición de imágenes que funciona en el n
 3. El cliente carga una foto JPG, PNG o WebP de hasta 10 MB.
 4. El navegador compone la foto y la imagen del producto en un canvas.
 5. El cliente arrastra la pieza y ajusta tamaño, rotación y opacidad.
-6. El cliente selecciona integración normal o multiplicar, mueve la pieza con mouse o táctil y puede afinar su posición con flechas del teclado.\n7. El cliente descarga el resultado como PNG.
+6. El cliente selecciona integración normal o multiplicar, mueve la pieza con mouse o táctil y puede afinar su posición con flechas del teclado.
+7. El cliente descarga el resultado como PNG.
 
 ## Zonas recomendadas por categoría
 
@@ -26,7 +27,9 @@ La posición inicial es una sugerencia y se puede ajustar manualmente.
 
 - Preferir PNG con fondo transparente para una composición limpia.
 - Si la imagen tiene fondo blanco, el editor utiliza mezcla multiplicativa para atenuar el fondo; no equivale a una segmentación perfecta.
-- El editor ofrece modo normal para PNG transparente y modo multiplicar para imágenes con fondo claro.\n- Se exige confirmar permiso para usar la fotografía antes de habilitar la composición.\n- Las imágenes alojadas en otro dominio deben permitir CORS para que el navegador pueda exportar el canvas. Si el alojamiento bloquea CORS, la exportación puede fallar y habrá que corregir la configuración del servidor de imágenes.
+- El editor ofrece modo normal para PNG transparente y modo multiplicar para imágenes con fondo claro.
+- Se exige confirmar permiso para usar la fotografía antes de habilitar la composición.
+- Las imágenes alojadas en otro dominio deben permitir CORS para que el navegador pueda exportar el canvas. Si el alojamiento bloquea CORS, la exportación puede fallar y habrá que corregir la configuración del servidor de imágenes.
 
 ## Privacidad
 
