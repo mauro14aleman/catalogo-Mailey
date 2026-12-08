@@ -31,7 +31,7 @@ La posición inicial es una sugerencia y se puede ajustar manualmente.
 - Se exige confirmar permiso para usar la fotografía antes de habilitar la composición.
 - Las imágenes alojadas en otro dominio deben permitir CORS para que el navegador pueda exportar el canvas. Si el alojamiento bloquea CORS, la exportación puede fallar y habrá que corregir la configuración del servidor de imágenes.
 
-## Privacidad
+## Modelos de visión integrados\n\n- MediaPipe Tasks Vision 0.10.14 se carga bajo demanda desde jsDelivr. Los pesos oficiales se descargan desde Google Cloud Storage.\n- Pose Landmarker Lite: hombros y cadera para sugerir la ubicación de prendas.\n- Hand Landmarker: muñeca y dedo anular para sugerir pulseras y anillos.\n- Face Landmarker: puntos faciales para aproximar la ubicación de aretes y cadenas.\n- Los modelos procesan la fotografía en el navegador. MediaPipe indica que la entrada no se envía a Google, aunque la API puede enviar métricas técnicas de uso y rendimiento. La interfaz informa este punto.\n- La ubicación de joyas es una sugerencia geométrica; no equivale a oclusión, seguimiento 3D ni prueba realista.\n\n## Privacidad
 
 - La foto de la persona se lee con un objeto URL local y se procesa en el canvas del navegador.
 - No se envía la fotografía a `ai-service`.
@@ -41,8 +41,8 @@ La posición inicial es una sugerencia y se puede ajustar manualmente.
 ## Límites conocidos
 
 - Esta versión es una composición manual asistida, no una prueba de ajuste, talla ni simulación anatómica.
-- No detecta automáticamente cuerpo, rostro, orejas o muñecas.
-- No elimina fondos complejos de las fotografías de producto.
+- Los modelos detectan puntos de referencia de cuerpo, rostro y manos en el dispositivo. La ubicación de orejas y cuello es aproximada.
+- No elimina fondos complejos ni deforma la prenda para adaptarla al cuerpo; el MVP usa superposición 2D.
 - La fidelidad depende de la calidad, perspectiva, proporción y fondo de la imagen original del producto.
 - El motor de IA especializado sigue deshabilitado. Su activación requiere completar auditoría de licencias, privacidad y alojamiento.
 
