@@ -154,3 +154,8 @@ body{background:var(--paper);color:var(--ink)}
  .site-footer>.holiday-decoration--footer{left:0;right:auto;bottom:78px;width:100px;height:70px;opacity:.08}
  .modal>.holiday-decoration--modal{top:8px;left:2px;right:auto;width:85px;height:80px;opacity:.45}
 }
+
+/* MAILEY AI · acceso al probador virtual desde la ficha de producto */
+.tryon-product-btn{margin:8px 8px 8px 0;text-align:center;border-color:var(--gold);color:var(--wine)}
+.tryon-product-btn:hover{background:#f1eadb}
+@media(max-width:620px){.tryon-product-btn{width:100%;margin:6px 0}}
