@@ -1,0 +1,56 @@
+# MAILEY Virtual Try-On — MVP de composición local
+
+## Alcance de esta entrega
+
+Esta fase implementa un editor de composición de imágenes que funciona en el navegador. No utiliza un modelo generativo ni envía fotografías personales a un backend.
+
+### Flujo
+1. El catálogo carga productos disponibles desde la vista pública `catalog_products` (o desde `window.MAILEY_PRODUCTS` como alternativa).
+2. El cliente selecciona Moda o Joyería y elige una pieza.
+3. El cliente carga una foto JPG, PNG o WebP de hasta 10 MB.
+4. El navegador compone la foto y la imagen del producto en un canvas.
+5. El cliente arrastra la pieza y ajusta tamaño, rotación y opacidad.
+6. El cliente descarga el resultado como PNG.
+
+## Zonas recomendadas por categoría
+
+- Moda: foto de cuerpo completo.
+- Pulseras: acercamiento de muñeca y mano.
+- Aretes: rostro con orejas visibles.
+- Cadenas: rostro, cuello y parte superior del pecho.
+- Anillos: acercamiento de mano y dedos.
+
+La posición inicial es una sugerencia y se puede ajustar manualmente.
+
+## Requisitos de las imágenes de producto
+
+- Preferir PNG con fondo transparente para una composición limpia.
+- Si la imagen tiene fondo blanco, el editor utiliza mezcla multiplicativa para atenuar el fondo; no equivale a una segmentación perfecta.
+- Las imágenes alojadas en otro dominio deben permitir CORS para que el navegador pueda exportar el canvas. Si el alojamiento bloquea CORS, la exportación puede fallar y habrá que corregir la configuración del servidor de imágenes.
+
+## Privacidad
+
+- La foto de la persona se lee con un objeto URL local y se procesa en el canvas del navegador.
+- No se envía la fotografía a `ai-service`.
+- No se guarda en Supabase ni en almacenamiento persistente.
+- El objeto URL se revoca al retirar la foto o al cerrar la página.
+
+## Límites conocidos
+
+- Esta versión es una composición manual asistida, no una prueba de ajuste, talla ni simulación anatómica.
+- No detecta automáticamente cuerpo, rostro, orejas o muñecas.
+- No elimina fondos complejos de las fotografías de producto.
+- La fidelidad depende de la calidad, perspectiva, proporción y fondo de la imagen original del producto.
+- El motor de IA especializado sigue deshabilitado. Su activación requiere completar auditoría de licencias, privacidad y alojamiento.
+
+## Próximas pruebas
+
+1. Probar cadenas con un PNG transparente.
+2. Probar aretes y pulseras con fotos de referencia adecuadas.
+3. Probar prendas con fotografía de cuerpo completo.
+4. Verificar exportación PNG en Android y escritorio.
+5. Evaluar segmentación automática y modelos especializados solo después de validar este MVP.
+
+## Estado de despliegue
+
+Los cambios están en `feature/mailey-ai`. No se modificó `main`, producción ni Supabase y no se desplegó ningún servicio.
