@@ -60,7 +60,7 @@
             <img id="photoPreview" alt="Vista previa de tu fotografía">
             <button id="removePhoto" type="button" class="remove-photo">Quitar fotografía</button>
           </div>
-          <label class="privacy-check"><input id="photoConsent" type="checkbox"> Confirmo que tengo permiso para utilizar esta fotografía.</label>
+          <label class="privacy-check"><input id="photoConsent" type="checkbox"> Confirmo que tengo permiso para utilizar esta fotografía. Es necesario aceptar para componerla.</label>
           <div class="tryon-note"><strong>Privacidad primero.</strong><br>Tu foto se procesa localmente en este navegador. No se carga a un servidor ni se guarda en MAILEY.</div>
         </section>
       </div>
@@ -86,6 +86,10 @@
           <div class="control-group">
             <label for="opacityControl">Opacidad <output id="opacityValue">100%</output></label>
             <input id="opacityControl" type="range" min="10" max="100" value="100" step="1" disabled>
+          </div>
+          <div class="control-group blend-control">
+            <label for="blendControl">Integración de imagen</label>
+            <select id="blendControl" disabled><option value="source-over">Normal · PNG transparente</option><option value="multiply">Multiplicar · fondo claro</option></select>
           </div>
           <div class="editor-actions">
             <button type="button" class="editor-button" id="resetPlacement" disabled>Restablecer</button>
