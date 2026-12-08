@@ -6,7 +6,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 function productMode(p){const c=String(p.category||"").toLowerCase();return mode==="Moda"?c==="moda":["pulseras","anillos","aretes","cadenas"].includes(c)}
 function renderProducts(){
  const q=$("productSearch").value.trim().toLowerCase();
- const list=products.filter(p=>productMode(p)&&String(p.availability||"Disponible").toLowerCase()!=="agotado"&&(!q||[p.name,p.detail,p.category,p.code].join(" ").toLowerCase().includes(q)));
+ const list=products.filter(p=>productMode(p)&&String(p.availability||"Disponible").toLowerCase()==="disponible"&&(!q||[p.name,p.detail,p.category,p.code].join(" ").toLowerCase().includes(q)));
  $("productCount").textContent=list.length+" piezas disponibles para explorar";
  $("tryonProducts").innerHTML=list.map(p=>'<button type="button" class="tryon-product '+(selected&&String(selected.id)===String(p.id)?"active":"")+'" data-id="'+esc(p.id)+'"><img src="'+esc(p.image||"")+'" alt="'+esc(p.name)+'" loading="lazy"><strong>'+esc(p.name)+'</strong><small>'+esc(p.code||p.category||"MAILEY")+'</small></button>').join("")||'<p class="tryon-empty">No encontramos piezas en esta categoría. Prueba otra búsqueda.</p>';
  $("tryonProducts").querySelectorAll("[data-id]").forEach(b=>b.addEventListener("click",()=>{selected=products.find(p=>String(p.id)===b.dataset.id)||null;renderProducts();renderSelected()}));
