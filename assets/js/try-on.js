@@ -138,7 +138,21 @@
   $("blendControl").addEventListener("change",event=>{state.blend=event.target.value;draw();});
   $("photoConsent").addEventListener("change",event=>{state.consent=event.target.checked;draw();setMessage(state.consent?"Autorización confirmada. Ya puedes componer tu fotografía.":"Composición pausada: confirma que tienes permiso para utilizar la fotografía.");});
   $("resetPlacement").addEventListener("click",()=>{if(!state.productImage)return;setDefaultPlacement();draw();setMessage("Posición restablecida.");});
-  canvas.addEventListener("keydown",event=>{\n    if(!state.productImage||!state.photo||!state.consent)return;\n    const step=event.shiftKey?.02:.005;\n    if(event.key==="ArrowLeft")state.x=Math.max(0,state.x-step);\n    else if(event.key==="ArrowRight")state.x=Math.min(1,state.x+step);\n    else if(event.key==="ArrowUp")state.y=Math.max(0,state.y-step);\n    else if(event.key==="ArrowDown")state.y=Math.min(1,state.y+step);\n    else if(event.key==="+"||event.key==="=")state.scale=Math.min(1,state.scale+.02);\n    else if(event.key==="-")state.scale=Math.max(.05,state.scale-.02);\n    else if(event.key.toLowerCase()==="r")state.rotation=(state.rotation+5)%360;\n    else return;\n    event.preventDefault();$("scaleControl").value=Math.round(state.scale*100);$("rotateControl").value=state.rotation;draw();\n  });\n  canvas.tabIndex=0;\n  canvas.addEventListener("pointerdown",event=>{
+  canvas.addEventListener("keydown",event=>{
+    if(!state.productImage||!state.photo||!state.consent)return;
+    const step=event.shiftKey ? .02 : .005;
+    if(event.key==="ArrowLeft")state.x=Math.max(0,state.x-step);
+    else if(event.key==="ArrowRight")state.x=Math.min(1,state.x+step);
+    else if(event.key==="ArrowUp")state.y=Math.max(0,state.y-step);
+    else if(event.key==="ArrowDown")state.y=Math.min(1,state.y+step);
+    else if(event.key==="+"||event.key==="=")state.scale=Math.min(1,state.scale+.02);
+    else if(event.key==="-")state.scale=Math.max(.05,state.scale-.02);
+    else if(event.key.toLowerCase()==="r")state.rotation=(state.rotation+5)%360;
+    else return;
+    event.preventDefault();$("scaleControl").value=Math.round(state.scale*100);$("rotateControl").value=state.rotation;draw();
+  });
+  canvas.tabIndex=0;
+  canvas.addEventListener("pointerdown",event=>{
     if(!state.productImage||!state.photo||!state.consent)return;
     state.dragging=true;state.pointer={x:event.clientX,y:event.clientY};canvas.setPointerCapture(event.pointerId);
   });
