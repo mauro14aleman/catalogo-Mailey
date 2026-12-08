@@ -31,7 +31,16 @@ La posición inicial es una sugerencia y se puede ajustar manualmente.
 - Se exige confirmar permiso para usar la fotografía antes de habilitar la composición.
 - Las imágenes alojadas en otro dominio deben permitir CORS para que el navegador pueda exportar el canvas. Si el alojamiento bloquea CORS, la exportación puede fallar y habrá que corregir la configuración del servidor de imágenes.
 
-## Modelos de visión integrados\n\n- MediaPipe Tasks Vision 0.10.14 se carga bajo demanda desde jsDelivr. Los pesos oficiales se descargan desde Google Cloud Storage.\n- Pose Landmarker Lite: hombros y cadera para sugerir la ubicación de prendas.\n- Hand Landmarker: muñeca y dedo anular para sugerir pulseras y anillos.\n- Face Landmarker: puntos faciales para aproximar la ubicación de aretes y cadenas.\n- Los modelos procesan la fotografía en el navegador. MediaPipe indica que la entrada no se envía a Google, aunque la API puede enviar métricas técnicas de uso y rendimiento. La interfaz informa este punto.\n- La ubicación de joyas es una sugerencia geométrica; no equivale a oclusión, seguimiento 3D ni prueba realista.\n\n## Privacidad
+## Modelos de visión integrados
+
+- MediaPipe Tasks Vision 0.10.14 se carga bajo demanda desde jsDelivr. Los pesos oficiales se descargan desde Google Cloud Storage.
+- Pose Landmarker Lite: hombros y cadera para sugerir la ubicación de prendas.
+- Hand Landmarker: muñeca y dedo anular para sugerir pulseras y anillos.
+- Face Landmarker: puntos faciales para aproximar la ubicación de aretes y cadenas.
+- Los modelos procesan la fotografía en el navegador. MediaPipe indica que la entrada no se envía a Google, aunque la API puede enviar métricas técnicas de uso y rendimiento. La interfaz informa este punto.
+- La ubicación de joyas es una sugerencia geométrica; no equivale a oclusión, seguimiento 3D ni prueba realista.
+
+## Privacidad
 
 - La foto de la persona se lee con un objeto URL local y se procesa en el canvas del navegador.
 - No se envía la fotografía a `ai-service`.
