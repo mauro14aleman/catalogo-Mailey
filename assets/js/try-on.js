@@ -20,6 +20,8 @@ async function loadProducts(){
  if(cfg.url&&cfg.anonKey&&window.supabase){
   try{const client=window.supabase.createClient(cfg.url,cfg.anonKey);const {data,error}=await client.from("catalog_products").select("id,code,category,name,detail,price,image_url,gallery,description,availability,created_at").order("created_at",{ascending:false});if(!error&&Array.isArray(data)&&data.length)products=data.map(normalize)}catch(e){console.warn("MAILEY AI: se usa el catálogo local.",e.message)}
  }
+ const requested=new URLSearchParams(window.location.search).get("product");
+ if(requested){selected=products.find(p=>String(p.id)===String(requested))||null;if(selected){mode=String(selected.category||"").toLowerCase()==="moda"?"Moda":"Joyería";document.querySelectorAll(".tryon-tab").forEach(b=>b.classList.toggle("active",b.dataset.mode===mode));$("photoGuidance").textContent=mode==="Moda"?"Para ropa, utiliza una foto de cuerpo completo, de frente, con buena iluminación y prendas ajustadas o sencillas.":"Para joyería, utiliza una foto nítida y cercana de la zona donde llevarás la pieza: orejas, cuello, muñeca o mano.";}}
  renderProducts();renderSelected();
 }
 document.querySelectorAll(".tryon-tab").forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.mode;document.querySelectorAll(".tryon-tab").forEach(x=>x.classList.toggle("active",x===b));$("photoGuidance").textContent=mode==="Moda"?"Para ropa, utiliza una foto de cuerpo completo, de frente, con buena iluminación y prendas ajustadas o sencillas.":"Para joyería, utiliza una foto nítida y cercana de la zona donde llevarás la pieza: orejas, cuello, muñeca o mano.";selected=null;renderProducts();renderSelected()}));
