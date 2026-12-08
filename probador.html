@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183b31">
+  <meta name="description" content="Prepara tu prueba virtual MAILEY: elige una prenda o accesorio y carga una fotografía.">
+  <title>Probador virtual | MAILEY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css?v=mailey-holiday-4">
+  <link rel="stylesheet" href="assets/css/try-on.css?v=1">
+</head>
+<body class="tryon-page">
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="MAILEY, volver al catálogo"><img src="assets/img/LOGO%20MAILEY-01.png" alt="MAILEY"></a>
+    <nav aria-label="Navegación principal"><a href="index.html#catalogo">Colección</a><a href="index.html#nosotros">Nuestra esencia</a></nav>
+    <a class="header-cta" href="index.html">Volver al catálogo <span>↗</span></a>
+  </header>
+
+  <main class="tryon-main">
+    <section class="tryon-intro">
+      <p class="eyebrow">MAILEY · EXPERIENCIA VIRTUAL</p>
+      <h1>Tu estilo,<br><em>antes de elegir.</em></h1>
+      <p>Selecciona una pieza de nuestra colección y prepara tu fotografía para la experiencia de probador virtual.</p>
+      <div class="tryon-promise"><span>✦</span> Tus fotografías permanecen en este dispositivo durante esta etapa de preparación.</div>
+    </section>
+
+    <section class="tryon-workspace" aria-label="Preparar prueba virtual">
+      <div class="tryon-steps">
+        <span class="step-active"><b>01</b> Elige tu pieza</span>
+        <span><b>02</b> Sube tu foto</span>
+        <span><b>03</b> Vista virtual</span>
+      </div>
+
+      <div class="tryon-columns">
+        <section class="tryon-panel product-panel">
+          <div class="panel-title"><span class="panel-number">01</span><div><p class="eyebrow">LA COLECCIÓN</p><h2>¿Qué deseas probar?</h2></div></div>
+          <div class="tryon-tabs" role="group" aria-label="Tipo de producto">
+            <button type="button" class="tryon-tab active" data-mode="Moda">Ropa</button>
+            <button type="button" class="tryon-tab" data-mode="Joyería">Joyería</button>
+          </div>
+          <label class="product-search"><span>⌕</span><input id="productSearch" type="search" placeholder="Buscar una pieza..." aria-label="Buscar una pieza"></label>
+          <p id="productCount" class="tryon-muted" aria-live="polite">Cargando colección…</p>
+          <div id="tryonProducts" class="tryon-products"><p class="tryon-empty">Cargando productos MAILEY…</p></div>
+          <div id="selectedProduct" class="selected-product" aria-live="polite">Selecciona un producto para continuar.</div>
+        </section>
+
+        <section class="tryon-panel photo-panel">
+          <div class="panel-title"><span class="panel-number">02</span><div><p class="eyebrow">TU FOTOGRAFÍA</p><h2>Prepara tu imagen</h2></div></div>
+          <div class="photo-guidance" id="photoGuidance">Para ropa, utiliza una foto de cuerpo completo, de frente, con buena iluminación y prendas ajustadas o sencillas.</div>
+          <label class="upload-zone" for="personPhoto">
+            <input id="personPhoto" type="file" accept="image/jpeg,image/png,image/webp">
+            <span class="upload-icon">＋</span>
+            <strong>Seleccionar fotografía</strong>
+            <small>JPG, PNG o WebP · Máximo 10 MB</small>
+          </label>
+          <div id="photoPreviewWrap" class="photo-preview-wrap hidden">
+            <img id="photoPreview" alt="Vista previa de tu fotografía">
+            <button id="removePhoto" type="button" class="remove-photo">Quitar fotografía</button>
+          </div>
+          <label class="privacy-check"><input id="photoConsent" type="checkbox"> Confirmo que tengo permiso para utilizar esta fotografía.</label>
+          <div class="tryon-note"><strong>Privacidad primero.</strong><br>En esta primera etapa la fotografía solo se previsualiza en tu navegador. No se envía ni se almacena en MAILEY.</div>
+        </section>
+      </div>
+
+      <section class="tryon-result">
+        <div><p class="eyebrow">03 · TU EXPERIENCIA</p><h2>Tu prueba virtual comienza aquí.</h2><p>Estamos preparando el motor de inteligencia artificial para combinar tu fotografía con la pieza seleccionada, conservando los detalles originales del producto.</p></div>
+        <div class="result-status"><span class="status-dot"></span><strong>Preparación disponible</strong><small>Motor de IA: siguiente fase de integración</small></div>
+      </section>
+      <p id="tryonMessage" class="tryon-message" role="status" aria-live="polite">Selecciona una pieza y carga tu fotografía para preparar tu experiencia.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer tryon-footer"><a class="footer-brand" href="index.html"><img src="assets/img/LOGO%20MAILEY-01.png" alt="MAILEY"></a><p>Elegancia en cada detalle.</p><small>© <span id="year"></span> MAILEY · Todos los derechos reservados.</small></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/supabase-config.js"></script>
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/try-on.js?v=1"></script>
+</body>
+</html>
