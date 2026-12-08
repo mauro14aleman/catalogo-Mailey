@@ -57,7 +57,7 @@
   }
   function updateControls(){
     const ready=!!(state.photo&&state.productImage&&state.consent);
-    ["scaleControl","rotateControl","opacityControl","blendControl","resetPlacement","downloadResult"].forEach(id=>$(id).disabled=!ready||!state.consent);
+    ["scaleControl","rotateControl","opacityControl","blendControl","autoPosition","resetPlacement","downloadResult"].forEach(id=>$(id).disabled=!ready||!state.consent);
     $("scaleValue").textContent=Math.round(state.scale*100)+"%";
     $("rotateValue").textContent=Math.round(state.rotation)+"°";
     $("opacityValue").textContent=Math.round(state.opacity*100)+"%";
@@ -138,6 +138,28 @@
   $("opacityControl").addEventListener("input",event=>{state.opacity=Number(event.target.value)/100;draw();});
   $("blendControl").addEventListener("change",event=>{state.blend=event.target.value;draw();});
   $("photoConsent").addEventListener("change",event=>{state.consent=event.target.checked;draw();setMessage(state.consent?"Autorización confirmada. Ya puedes componer tu fotografía.":"Composición pausada: confirma que tienes permiso para utilizar la fotografía.");});
+  $("autoPosition").addEventListener("click",async()=>{
+    if(!state.photo||!state.productImage||!state.consent)return;
+    const button=$("autoPosition");
+    button.disabled=true;
+    button.textContent="Analizando foto…";
+    setMessage("La IA está detectando puntos de referencia en tu fotografía. El análisis se ejecuta en este dispositivo.");
+    try{
+      if(!window.MAILEY_VISION)throw new Error("El módulo de visión aún está cargando. Espera unos segundos y vuelve a intentar.");
+      const placement=await window.MAILEY_VISION.detect(state.photo,currentCategory());
+      state.x=placement.x;state.y=placement.y;
+      state.scale=placement.scale;state.rotation=placement.rotation;
+      $("scaleControl").value=Math.round(state.scale*100);
+      $("rotateControl").value=Math.max(-180,Math.min(180,Math.round(state.rotation)));
+      draw();
+      setMessage(placement.label+". Posición sugerida por IA; puedes afinarla manualmente.");
+    }catch(error){
+      setMessage(error.message||"No se pudo analizar la fotografía. Puedes colocar la pieza manualmente.");
+    }finally{
+      button.textContent="✦ Ajustar con IA";
+      updateControls();
+    }
+  });
   $("resetPlacement").addEventListener("click",()=>{if(!state.productImage)return;setDefaultPlacement();draw();setMessage("Posición restablecida.");});
   canvas.addEventListener("keydown",event=>{
     if(!state.productImage||!state.photo||!state.consent)return;
