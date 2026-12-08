@@ -61,6 +61,20 @@ MAILEY catalog (GitHub Pages)
 - Benchmark with a GPU. The current PC is for development and QA, not assumed
   to be the production inference host.
 
+### Free-cloud feasibility
+
+- Hugging Face ZeroGPU offers a free personal tier, but it is quota-limited:
+  the published free-account allowance is 5 minutes of GPU time per day, and
+  each GPU function has a 120-second maximum. This is suitable for a prototype
+  and controlled tests, not a dependable customer-facing service-level
+  guarantee.
+- Standard CPU Basic Spaces are free compute in the published hardware table,
+  but diffusion inference requires a suitable GPU; a free CPU Space is not a
+  substitute for GPU inference.
+- No customer photo should be sent to a public demo Space. A cloud deployment
+  must be reviewed for visibility, access controls, logs, temporary files,
+  retention, region and subprocessors before accepting real customer images.
+
 ### Stage 3 — private cloud test
 
 - Choose a cloud host only after reviewing image retention, logs, region,
