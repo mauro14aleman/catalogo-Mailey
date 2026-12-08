@@ -71,7 +71,7 @@
     draw();
   }
   function draw(){
-    if(!state.photo || !state.consent){canvas.classList.add("hidden");$("editorPlaceholder").classList.remove("hidden");$("editorPlaceholder").querySelector("strong").textContent=!state.photo?"Tu composición aparecerá aquí":"Confirma el permiso de uso de la fotografía";$("editorPlaceholder").querySelector("small").textContent=!state.photo?"Selecciona un producto y carga una fotografía para comenzar.":"Marca la casilla de autorización para habilitar la composición local.";updateControls();return;}
+    if(!state.photo || !state.consent){ctx.clearRect(0,0,canvas.width,canvas.height);canvas.classList.add("hidden");$("editorPlaceholder").classList.remove("hidden");$("editorPlaceholder").querySelector("strong").textContent=!state.photo?"Tu composición aparecerá aquí":"Confirma el permiso de uso de la fotografía";$("editorPlaceholder").querySelector("small").textContent=!state.photo?"Selecciona un producto y carga una fotografía para comenzar.":"Marca la casilla de autorización para habilitar la composición local.";updateControls();return;}
     canvas.classList.remove("hidden");$("editorPlaceholder").classList.add("hidden");
     if(!canvas.width||!canvas.height)resizeCanvas();
     ctx.clearRect(0,0,canvas.width,canvas.height);
