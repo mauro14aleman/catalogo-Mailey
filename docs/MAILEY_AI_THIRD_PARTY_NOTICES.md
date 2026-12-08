@@ -14,7 +14,7 @@ MAILEY AI usa MediaPipe Tasks Vision para ejecutar detección de puntos de refer
 Los siguientes modelos se descargan desde los artefactos oficiales de Google:
 
 - Pose Landmarker Lite: https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task
-- Hand Landmarker: https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/latest/hand_landmarker.task
+- Hand Landmarker: https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task
 - Face Landmarker: https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task
 
 Los model cards publicados para estos modelos identifican Apache License 2.0. Antes de una distribución comercial final, conservar los model cards y el texto completo de Apache 2.0 junto con el paquete de publicación.
