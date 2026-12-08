@@ -1,39 +1,165 @@
-const fallback=window.MAILEY_PRODUCTS||[];
-const $=id=>document.getElementById(id);
-let products=fallback.map(normalize),mode="Moda",selected=null,photoUrl=null;
-function normalize(p){return {...p,image:p.image_url||p.image,availability:p.availability||"Disponible"}}
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function productMode(p){const c=String(p.category||"").toLowerCase();return mode==="Moda"?c==="moda":["pulseras","anillos","aretes","cadenas"].includes(c)}
-function renderProducts(){
- const q=$("productSearch").value.trim().toLowerCase();
- const list=products.filter(p=>productMode(p)&&String(p.availability||"Disponible").toLowerCase()==="disponible"&&(!q||[p.name,p.detail,p.category,p.code].join(" ").toLowerCase().includes(q)));
- $("productCount").textContent=list.length+" piezas disponibles para explorar";
- $("tryonProducts").innerHTML=list.map(p=>'<button type="button" class="tryon-product '+(selected&&String(selected.id)===String(p.id)?"active":"")+'" data-id="'+esc(p.id)+'"><img src="'+esc(p.image||"")+'" alt="'+esc(p.name)+'" loading="lazy"><strong>'+esc(p.name)+'</strong><small>'+esc(p.code||p.category||"MAILEY")+'</small></button>').join("")||'<p class="tryon-empty">No encontramos piezas en esta categoría. Prueba otra búsqueda.</p>';
- $("tryonProducts").querySelectorAll("[data-id]").forEach(b=>b.addEventListener("click",()=>{selected=products.find(p=>String(p.id)===b.dataset.id)||null;renderProducts();renderSelected()}));
-}
-function renderSelected(){
- $("selectedProduct").innerHTML=selected?'<strong>Seleccionado:</strong> '+esc(selected.name)+' · '+esc(selected.code||selected.category):"Selecciona un producto para continuar.";
- $("tryonMessage").textContent=selected&&photoUrl?"Pieza y fotografía listas. El motor de prueba virtual se integrará en la siguiente fase.":selected?"Pieza seleccionada. Ahora carga tu fotografía.":photoUrl?"Fotografía preparada. Ahora elige una pieza de MAILEY.":"Selecciona una pieza y carga tu fotografía para preparar tu experiencia.";
-}
-async function loadProducts(){
- const cfg=window.MAILEY_SUPABASE||{};
- if(cfg.url&&cfg.anonKey&&window.supabase){
-  try{const client=window.supabase.createClient(cfg.url,cfg.anonKey);const {data,error}=await client.from("catalog_products").select("id,code,category,name,detail,price,image_url,gallery,description,availability,created_at").order("created_at",{ascending:false});if(!error&&Array.isArray(data)&&data.length)products=data.map(normalize)}catch(e){console.warn("MAILEY AI: se usa el catálogo local.",e.message)}
- }
- const requested=new URLSearchParams(window.location.search).get("product");
- if(requested){selected=products.find(p=>String(p.id)===String(requested))||null;if(selected){mode=String(selected.category||"").toLowerCase()==="moda"?"Moda":"Joyería";document.querySelectorAll(".tryon-tab").forEach(b=>b.classList.toggle("active",b.dataset.mode===mode));$("photoGuidance").textContent=mode==="Moda"?"Para ropa, utiliza una foto de cuerpo completo, de frente, con buena iluminación y prendas ajustadas o sencillas.":"Para joyería, utiliza una foto nítida y cercana de la zona donde llevarás la pieza: orejas, cuello, muñeca o mano.";}}
- renderProducts();renderSelected();
-}
-document.querySelectorAll(".tryon-tab").forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.mode;document.querySelectorAll(".tryon-tab").forEach(x=>x.classList.toggle("active",x===b));$("photoGuidance").textContent=mode==="Moda"?"Para ropa, utiliza una foto de cuerpo completo, de frente, con buena iluminación y prendas ajustadas o sencillas.":"Para joyería, utiliza una foto nítida y cercana de la zona donde llevarás la pieza: orejas, cuello, muñeca o mano.";selected=null;renderProducts();renderSelected()}));
-$("productSearch").addEventListener("input",renderProducts);
-$("personPhoto").addEventListener("change",e=>{
- const file=e.target.files&&e.target.files[0];if(!file)return;
- if(!/^image\/(jpeg|png|webp)$/.test(file.type)){ $("tryonMessage").textContent="Formato no válido. Utiliza JPG, PNG o WebP.";e.target.value="";return}
- if(file.size>10*1024*1024){$("tryonMessage").textContent="La fotografía supera los 10 MB. Elige una imagen más ligera.";e.target.value="";return}
- if(photoUrl)URL.revokeObjectURL(photoUrl);
- photoUrl=URL.createObjectURL(file);$("photoPreview").src=photoUrl;$("photoPreviewWrap").classList.remove("hidden");$("tryonMessage").textContent="Fotografía cargada y previsualizada localmente.";renderSelected();
-});
-$("removePhoto").addEventListener("click",()=>{if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=null;$("photoPreview").removeAttribute("src");$("photoPreviewWrap").classList.add("hidden");$("personPhoto").value="";renderSelected()});
-$("photoConsent").addEventListener("change",renderSelected);
-$("year").textContent=new Date().getFullYear();
-loadProducts();
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const fallback = window.MAILEY_PRODUCTS || [];
+  const state = { products:fallback.map(normalize), mode:"Moda", selected:null, photo:null, photoUrl:null, productImage:null, x:.5, y:.55, scale:.3, rotation:0, opacity:1, dragging:false, pointer:null, baseWidth:0, baseHeight:0 };
+  const canvas = $("tryonCanvas");
+  const ctx = canvas.getContext("2d");
+  const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  function normalize(p){ return {...p, image:p.image_url || p.image, availability:p.availability || "Disponible"}; }
+  function isJewelry(p){ return ["pulseras","anillos","aretes","cadenas"].includes(String(p.category||"").toLowerCase()); }
+  function isFashion(p){ return String(p.category||"").toLowerCase()==="moda"; }
+  function currentCategory(){ return String(state.selected?.category||"").toLowerCase(); }
+  function guidance(){
+    const c=currentCategory();
+    if(c==="moda") return "Para pantalones, palazzos y blusas, utiliza una fotografía de cuerpo completo, de frente y con buena iluminación.";
+    if(c==="pulseras") return "Para pulseras, utiliza una fotografía cercana de la muñeca y la mano donde quieras colocar la pieza.";
+    if(c==="aretes") return "Para aretes, utiliza una fotografía nítida del rostro, preferiblemente de frente o ligeramente de lado, con las orejas visibles.";
+    if(c==="cadenas") return "Para cadenas, utiliza una fotografía del rostro, cuello y parte superior del pecho, con buena iluminación.";
+    if(c==="anillos") return "Para anillos, utiliza una fotografía cercana de la mano y los dedos.";
+    return state.mode==="Moda" ? "Para ropa, utiliza una fotografía de cuerpo completo, de frente y con buena iluminación." : "Para joyería, utiliza una fotografía cercana de la zona donde llevarás la pieza.";
+  }
+  function productMode(p){ return state.mode==="Moda" ? isFashion(p) : isJewelry(p); }
+  function setMessage(text){ $("tryonMessage").textContent=text; }
+  function renderProducts(){
+    const query=$("productSearch").value.trim().toLowerCase();
+    const list=state.products.filter(p=>productMode(p)&&String(p.availability||"Disponible").toLowerCase()==="disponible"&&(!query||[p.name,p.detail,p.category,p.code].join(" ").toLowerCase().includes(query)));
+    $("productCount").textContent=list.length+" piezas disponibles para explorar";
+    $("tryonProducts").innerHTML=list.map(p=>'<button type="button" class="tryon-product '+(state.selected&&String(state.selected.id)===String(p.id)?"active":"")+'" data-id="'+esc(p.id)+'"><img src="'+esc(p.image||"")+'" alt="'+esc(p.name)+'" loading="lazy"><strong>'+esc(p.name)+'</strong><small>'+esc(p.code||p.category||"MAILEY")+'</small></button>').join("")||'<p class="tryon-empty">No encontramos piezas en esta categoría. Prueba otra búsqueda.</p>';
+    $("tryonProducts").querySelectorAll("[data-id]").forEach(button=>button.addEventListener("click",()=>selectProduct(button.dataset.id)));
+  }
+  function renderSelected(){
+    $("selectedProduct").innerHTML=state.selected?'<strong>Seleccionado:</strong> '+esc(state.selected.name)+' · '+esc(state.selected.code||state.selected.category):"Selecciona un producto para continuar.";
+    $("photoGuidance").textContent=guidance();
+  }
+  function selectProduct(id){
+    state.selected=state.products.find(p=>String(p.id)===String(id))||null;
+    state.productImage=null;
+    renderProducts();renderSelected();
+    if(!state.selected){draw();return;}
+    if(!state.selected.image){setMessage("Este producto todavía no tiene una fotografía disponible.");draw();return;}
+    const img=new Image();
+    img.crossOrigin="anonymous";
+    img.onload=()=>{state.productImage=img;setDefaultPlacement();draw();updateControls();setMessage("Producto cargado. Arrastra la pieza para ajustar su posición.");};
+    img.onerror=()=>{state.productImage=null;draw();setMessage("No se pudo cargar la imagen del producto. Revisa que su URL sea pública y permita acceso desde el catálogo.");};
+    img.src=state.selected.image;
+  }
+  function setDefaultPlacement(){
+    const c=currentCategory();
+    state.x=.5;
+    state.y=c==="moda"?.53:(c==="cadenas"?.64:(c==="aretes"?.42:(c==="pulseras"?.62:.58)));
+    state.scale=c==="moda"?.58:(c==="cadenas"?.28:(c==="aretes"?.16:(c==="pulseras"?.25:.16)));
+    state.rotation=0;state.opacity=1;
+    $("scaleControl").value=Math.round(state.scale*100);
+    $("rotateControl").value=0;$("opacityControl").value=100;
+    updateControls();
+  }
+  function updateControls(){
+    const ready=!!(state.photo&&state.productImage);
+    ["scaleControl","rotateControl","opacityControl","resetPlacement","downloadResult"].forEach(id=>$(id).disabled=!ready);
+    $("scaleValue").textContent=Math.round(state.scale*100)+"%";
+    $("rotateValue").textContent=Math.round(state.rotation)+"°";
+    $("opacityValue").textContent=Math.round(state.opacity*100)+"%";
+  }
+  function resizeCanvas(){
+    if(!state.photo)return;
+    const ratio=Math.min(1,1400/state.photo.naturalWidth,1400/state.photo.naturalHeight);
+    canvas.width=Math.max(1,Math.round(state.photo.naturalWidth*ratio));
+    canvas.height=Math.max(1,Math.round(state.photo.naturalHeight*ratio));
+    state.baseWidth=canvas.width;state.baseHeight=canvas.height;
+    draw();
+  }
+  function draw(){
+    if(!state.photo){canvas.classList.add("hidden");$("editorPlaceholder").classList.remove("hidden");updateControls();return;}
+    canvas.classList.remove("hidden");$("editorPlaceholder").classList.add("hidden");
+    if(!canvas.width||!canvas.height)resizeCanvas();
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.drawImage(state.photo,0,0,canvas.width,canvas.height);
+    if(state.productImage){
+      const img=state.productImage;
+      const width=canvas.width*state.scale;
+      const height=width*(img.naturalHeight/img.naturalWidth);
+      ctx.save();
+      ctx.translate(canvas.width*state.x,canvas.height*state.y);
+      ctx.rotate(state.rotation*Math.PI/180);
+      ctx.globalAlpha=state.opacity;
+      ctx.globalCompositeOperation="multiply";
+      ctx.drawImage(img,-width/2,-height/2,width,height);
+      ctx.restore();
+    }
+    updateControls();
+  }
+  function loadPhoto(file){
+    if(!file)return;
+    if(!/^image\/(jpeg|png|webp)$/.test(file.type)){setMessage("Formato no válido. Utiliza JPG, PNG o WebP.");$("personPhoto").value="";return;}
+    if(file.size>10*1024*1024){setMessage("La fotografía supera los 10 MB. Elige una imagen de máximo 10 MB.");$("personPhoto").value="";return;}
+    const url=URL.createObjectURL(file),img=new Image();
+    img.onload=()=>{
+      if(state.photoUrl)URL.revokeObjectURL(state.photoUrl);
+      state.photoUrl=url;state.photo=img;
+      $("photoPreview").src=url;$("photoPreviewWrap").classList.remove("hidden");$("uploadZone").classList.add("hidden");
+      resizeCanvas();setMessage(state.productImage?"Fotografía lista. Arrastra el producto para ajustar su posición.":"Fotografía cargada localmente. Ahora selecciona un producto.");
+      updateControls();
+    };
+    img.onerror=()=>{URL.revokeObjectURL(url);setMessage("No fue posible abrir esta fotografía.");};
+    img.src=url;
+  }
+  async function loadProducts(){
+    const cfg=window.MAILEY_SUPABASE||{};
+    if(cfg.url&&cfg.anonKey&&window.supabase){
+      try{
+        const client=window.supabase.createClient(cfg.url,cfg.anonKey);
+        const {data,error}=await client.from("catalog_products").select("id,code,category,name,detail,price,image_url,gallery,description,availability,created_at").order("created_at",{ascending:false});
+        if(!error&&Array.isArray(data)&&data.length)state.products=data.map(normalize);
+      }catch(error){console.warn("MAILEY AI: se utiliza el catálogo local.",error);}
+    }
+    const requested=new URLSearchParams(window.location.search).get("product");
+    if(requested){
+      const p=state.products.find(item=>String(item.id)===String(requested));
+      if(p){state.mode=isFashion(p)?"Moda":"Joyería";document.querySelectorAll(".tryon-tab").forEach(b=>b.classList.toggle("active",b.dataset.mode===state.mode));}
+    }
+    renderProducts();renderSelected();
+    if(requested&&state.products.some(p=>String(p.id)===String(requested)))selectProduct(requested);
+  }
+  document.querySelectorAll(".tryon-tab").forEach(button=>button.addEventListener("click",()=>{
+    state.mode=button.dataset.mode;state.selected=null;state.productImage=null;
+    document.querySelectorAll(".tryon-tab").forEach(item=>item.classList.toggle("active",item===button));
+    renderProducts();renderSelected();draw();setMessage("Categoría actualizada. Selecciona una pieza de MAILEY.");
+  }));
+  $("productSearch").addEventListener("input",renderProducts);
+  $("personPhoto").addEventListener("change",event=>loadPhoto(event.target.files&&event.target.files[0]));
+  $("removePhoto").addEventListener("click",()=>{
+    if(state.photoUrl)URL.revokeObjectURL(state.photoUrl);
+    state.photoUrl=null;state.photo=null;$("photoPreview").removeAttribute("src");$("photoPreviewWrap").classList.add("hidden");$("uploadZone").classList.remove("hidden");$("personPhoto").value="";draw();setMessage("Fotografía retirada del editor.");
+  });
+  $("scaleControl").addEventListener("input",event=>{state.scale=Number(event.target.value)/100;draw();});
+  $("rotateControl").addEventListener("input",event=>{state.rotation=Number(event.target.value);draw();});
+  $("opacityControl").addEventListener("input",event=>{state.opacity=Number(event.target.value)/100;draw();});
+  $("resetPlacement").addEventListener("click",()=>{if(!state.productImage)return;setDefaultPlacement();draw();setMessage("Posición restablecida.");});
+  canvas.addEventListener("pointerdown",event=>{
+    if(!state.productImage||!state.photo)return;
+    state.dragging=true;state.pointer={x:event.clientX,y:event.clientY};canvas.setPointerCapture(event.pointerId);
+  });
+  canvas.addEventListener("pointermove",event=>{
+    if(!state.dragging||!state.pointer)return;
+    const rect=canvas.getBoundingClientRect();
+    state.x=Math.max(0,Math.min(1,state.x+(event.clientX-state.pointer.x)/rect.width));
+    state.y=Math.max(0,Math.min(1,state.y+(event.clientY-state.pointer.y)/rect.height));
+    state.pointer={x:event.clientX,y:event.clientY};draw();
+  });
+  ["pointerup","pointercancel","lostpointercapture"].forEach(name=>canvas.addEventListener(name,()=>{state.dragging=false;state.pointer=null;}));
+  $("downloadResult").addEventListener("click",()=>{
+    if(!state.photo||!state.productImage)return;
+    try{
+      const link=document.createElement("a");
+      link.download="MAILEY-prueba-virtual.png";
+      link.href=canvas.toDataURL("image/png");
+      link.click();setMessage("Imagen preparada y descargada en tu dispositivo.");
+    }catch(error){
+      setMessage("El navegador no permite exportar la imagen del producto. Puede ser una restricción CORS de su alojamiento; necesitaremos habilitar acceso público de imágenes.");
+    }
+  });
+  $("year").textContent=new Date().getFullYear();
+  window.addEventListener("beforeunload",()=>{if(state.photoUrl)URL.revokeObjectURL(state.photoUrl);});
+  loadProducts();
+})();
