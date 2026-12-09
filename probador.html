@@ -115,13 +115,14 @@
             <select id="blendControl" disabled><option value="source-over">Normal · PNG transparente</option><option value="multiply">Multiplicar · fondo claro</option></select>
           </div>
           <div class="editor-actions">
-            <button type="button" class="editor-button editor-ai" id="generateVton" disabled>✦ Probar con IA generativa</button>
+            <button type="button" class="editor-button editor-ai" id="generateVton" disabled>✦ Preparar imagen con ChatGPT</button>
             <button type="button" class="editor-button" id="autoPosition" disabled>Detectar posición</button>
             <button type="button" class="editor-button" id="resetPlacement" disabled>Restablecer</button>
             <button type="button" class="editor-button editor-primary" id="downloadResult" disabled>↓ Guardar imagen</button>
           </div>
         </div>
         <p id="tryonMessage" class="tryon-message" role="status" aria-live="polite">Selecciona una pieza y carga tu fotografía para comenzar.</p>
+        <section class="vton-result" id="chatgptHandoff" aria-label="Generar con ChatGPT"><h3>Genera tu imagen con tu cuenta de ChatGPT</h3><p>Prepara las instrucciones, adjunta allí tu fotografía y la foto original del producto, genera la imagen y vuelve aquí para cargar el resultado.</p><div class="editor-actions"><button type="button" class="editor-button editor-ai" id="openChatGPT" disabled>↗ Abrir ChatGPT y copiar instrucciones</button><a id="productOriginalLink" class="editor-button" href="#" target="_blank" rel="noopener" hidden>Ver foto original del producto</a></div><label for="chatgptResultFile">1. Carga aquí la imagen que generaste</label><input id="chatgptResultFile" type="file" accept="image/png,image/jpeg,image/webp"><p id="chatgptFlowStatus" class="tryon-message" role="status" aria-live="polite">Primero selecciona una pieza y tu fotografía.</p><div id="chatgptPreviewWrap" class="hidden"><img id="chatgptPreview" alt="Imagen generada con ChatGPT" style="display:block;max-width:100%;max-height:620px;margin:16px auto;object-fit:contain"><div class="editor-actions"><button type="button" class="editor-button editor-primary" id="downloadChatGPTResult" disabled>↓ Descargar resultado</button><button type="button" class="editor-button" id="clearChatGPTResult">Quitar resultado</button></div></div></section>
         <section class="vton-result hidden" id="vtonResult" aria-live="polite">
           <h3>Resultado generado por MAILEY AI</h3>
           <img id="vtonResultImage" alt="Resultado de prueba virtual generada">
@@ -140,6 +141,6 @@
   <script src="assets/js/products.js"></script>
   <script src="assets/js/try-on.js?v=5"></script>
   <script type="module" src="assets/js/try-on-vision.js?v=1"></script>
-  <script src="assets/js/try-on-hf.js?v=1"></script>
+  <script src="assets/js/mailey-chatgpt-flow.js?v=1"></script>
 </body>
 </html>
