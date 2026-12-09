@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css?v=mailey-holiday-4">
-  <link rel="stylesheet" href="assets/css/try-on.css?v=4">
+  <link rel="stylesheet" href="assets/css/try-on.css?v=5">
 </head>
 <body class="tryon-page">
   <header class="site-header">
@@ -50,6 +50,21 @@
         <section class="tryon-panel photo-panel">
           <div class="panel-title"><span class="panel-number">02</span><div><p class="eyebrow">TU FOTOGRAFÍA</p><h2>Prepara tu imagen</h2></div></div>
           <div class="photo-guidance" id="photoGuidance">Para ropa, utiliza una foto de cuerpo completo, de frente y con buena iluminación.</div>
+          <div class="vton-options">
+            <label>Tipo de prenda
+              <select id="vtonCategory">
+                <option value="tops">Parte superior (blusas, camisas, chaquetas)</option>
+                <option value="bottoms">Parte inferior (pantalones, faldas, shorts)</option>
+                <option value="one-pieces">Vestidos y prendas completas</option>
+              </select>
+            </label>
+            <label>Tipo de foto del producto
+              <select id="vtonPhotoType">
+                <option value="flat-lay" selected>Producto sin modelo / fondo de producto</option>
+                <option value="model">Prenda puesta en una modelo</option>
+              </select>
+            </label>
+          </div>
           <div class="photo-actions" id="uploadZone">
             <label class="upload-zone photo-action" for="cameraPhoto">
               <input id="cameraPhoto" type="file" accept="image/*" capture="user">
@@ -100,12 +115,19 @@
             <select id="blendControl" disabled><option value="source-over">Normal · PNG transparente</option><option value="multiply">Multiplicar · fondo claro</option></select>
           </div>
           <div class="editor-actions">
-            <button type="button" class="editor-button editor-ai" id="autoPosition" disabled>Detectar posición</button>
+            <button type="button" class="editor-button editor-ai" id="generateVton" disabled>✦ Probar con IA generativa</button>
+            <button type="button" class="editor-button" id="autoPosition" disabled>Detectar posición</button>
             <button type="button" class="editor-button" id="resetPlacement" disabled>Restablecer</button>
             <button type="button" class="editor-button editor-primary" id="downloadResult" disabled>↓ Guardar imagen</button>
           </div>
         </div>
         <p id="tryonMessage" class="tryon-message" role="status" aria-live="polite">Selecciona una pieza y carga tu fotografía para comenzar.</p>
+        <section class="vton-result hidden" id="vtonResult" aria-live="polite">
+          <h3>Resultado generado por MAILEY AI</h3>
+          <img id="vtonResultImage" alt="Resultado de prueba virtual generada">
+          <a id="vtonDownload" class="editor-button editor-primary" download="MAILEY-prueba-virtual.png">Guardar resultado</a>
+        </section>
+        <p class="vton-privacy">Para generar la imagen, la fotografía personal y la imagen del producto se envían temporalmente al Space público de Hugging Face. No se guardan deliberadamente en MAILEY ni en Supabase; el procesamiento y los archivos temporales quedan sujetos a las condiciones técnicas y de privacidad de Hugging Face. No uses fotografías sensibles.</p>
         <p class="editor-disclaimer">Prototipo actual: detecta puntos corporales y permite ajustar la pieza, pero todavía no transforma la prenda para adaptarla al cuerpo. La prueba generativa realista con IA requiere conectar y validar un motor especializado.</p>
       </section>
     </section>
@@ -116,7 +138,8 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="assets/js/supabase-config.js"></script>
   <script src="assets/js/products.js"></script>
-  <script src="assets/js/try-on.js?v=4"></script>
+  <script src="assets/js/try-on.js?v=5"></script>
   <script type="module" src="assets/js/try-on-vision.js?v=1"></script>
+  <script src="assets/js/try-on-hf.js?v=1"></script>
 </body>
 </html>
