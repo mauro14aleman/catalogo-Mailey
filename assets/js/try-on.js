@@ -38,7 +38,8 @@
     state.productImage=null;
     renderProducts();renderSelected();
     if(!state.selected){draw();return;}
-    if(!state.selected.image){setMessage("Este producto todavía no tiene una fotografía disponible.");draw();return;}
+    const assetUrl=state.selected.tryonImage || state.selected.image;
+    if(!assetUrl){setMessage("Este producto todavía no tiene una imagen para el probador.");draw();return;}
     const img=new Image();
     img.crossOrigin="anonymous";
     img.onload=()=>{if(request!==state.imageRequest||String(state.selected?.id)!==String(id))return;state.productImage=img;setDefaultPlacement();draw();updateControls();setMessage(state.selected.tryonImage ? "PNG transparente cargado. Arrastra la pieza para ajustar su posición." : "Este producto aún no tiene PNG transparente; se muestra la imagen comercial como respaldo. Prepara su recurso de prueba para obtener mejores resultados.");};
