@@ -50,3 +50,13 @@
 .photo-action{min-height:145px}
 .photo-action input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 @media(max-width:520px){.photo-actions{grid-template-columns:1fr 1fr}.photo-action{padding:12px 8px;min-height:135px}.photo-action strong{font-size:15px}.photo-action small{font-size:8px}}
+
+.vton-options{display:grid;grid-template-columns:1fr;gap:10px;margin:12px 0}
+.vton-options label{display:grid;gap:6px;font-size:10px;color:#645b50}
+.vton-options select{width:100%;border:1px solid #dfd4c1;background:#fffdfa;color:#645b50;padding:10px;font:11px "DM Sans",sans-serif}
+.vton-result{margin:18px auto;padding:16px;background:#fffdfa;border:1px solid #d8c9ad;max-width:650px;text-align:center}
+.vton-result h3{font:500 22px var(--serif);color:var(--try-green);margin:4px 0 14px}
+.vton-result img{display:block;max-width:100%;max-height:760px;margin:0 auto 14px;object-fit:contain}
+.vton-result a{display:inline-block;text-decoration:none}
+.vton-privacy{font-size:9px;line-height:1.65;color:#887b6b;margin:12px auto;max-width:760px}
+@media(min-width:700px){.vton-options{grid-template-columns:1fr 1fr}}
