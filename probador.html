@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css?v=mailey-holiday-4">
-  <link rel="stylesheet" href="assets/css/try-on.css?v=3">
+  <link rel="stylesheet" href="assets/css/try-on.css?v=4">
 </head>
 <body class="tryon-page">
   <header class="site-header">
@@ -30,7 +30,7 @@
     <section class="tryon-workspace" aria-label="Probador virtual MAILEY">
       <div class="tryon-steps">
         <span class="step-active"><b>01</b> Elige tu pieza</span>
-        <span><b>02</b> Sube tu foto</span>
+        <span><b>02</b> Toma o elige tu foto</span>
         <span><b>03</b> Ajusta y guarda</span>
       </div>
 
@@ -50,12 +50,20 @@
         <section class="tryon-panel photo-panel">
           <div class="panel-title"><span class="panel-number">02</span><div><p class="eyebrow">TU FOTOGRAFÍA</p><h2>Prepara tu imagen</h2></div></div>
           <div class="photo-guidance" id="photoGuidance">Para ropa, utiliza una foto de cuerpo completo, de frente y con buena iluminación.</div>
-          <label class="upload-zone" for="personPhoto" id="uploadZone">
-            <input id="personPhoto" type="file" accept="image/jpeg,image/png,image/webp">
-            <span class="upload-icon">＋</span>
-            <strong>Seleccionar fotografía</strong>
-            <small>JPG, PNG o WebP · Máximo 10 MB</small>
-          </label>
+          <div class="photo-actions" id="uploadZone">
+            <label class="upload-zone photo-action" for="cameraPhoto">
+              <input id="cameraPhoto" type="file" accept="image/*" capture="user">
+              <span class="upload-icon">◎</span>
+              <strong>Tomar fotografía</strong>
+              <small>Abrir cámara del celular</small>
+            </label>
+            <label class="upload-zone photo-action" for="galleryPhoto">
+              <input id="galleryPhoto" type="file" accept="image/jpeg,image/png,image/webp">
+              <span class="upload-icon">＋</span>
+              <strong>Elegir de galería</strong>
+              <small>JPG, PNG o WebP · Máximo 10 MB</small>
+            </label>
+          </div>
           <div id="photoPreviewWrap" class="photo-preview-wrap hidden">
             <img id="photoPreview" alt="Vista previa de tu fotografía">
             <button id="removePhoto" type="button" class="remove-photo">Quitar fotografía</button>
@@ -92,13 +100,13 @@
             <select id="blendControl" disabled><option value="source-over">Normal · PNG transparente</option><option value="multiply">Multiplicar · fondo claro</option></select>
           </div>
           <div class="editor-actions">
-            <button type="button" class="editor-button editor-ai" id="autoPosition" disabled>✦ Ajustar con IA</button>
+            <button type="button" class="editor-button editor-ai" id="autoPosition" disabled>Detectar posición</button>
             <button type="button" class="editor-button" id="resetPlacement" disabled>Restablecer</button>
             <button type="button" class="editor-button editor-primary" id="downloadResult" disabled>↓ Guardar imagen</button>
           </div>
         </div>
         <p id="tryonMessage" class="tryon-message" role="status" aria-live="polite">Selecciona una pieza y carga tu fotografía para comenzar.</p>
-        <p class="editor-disclaimer">Esta versión superpone la fotografía del producto. Para un acabado más limpio, utiliza imágenes de producto con fondo transparente (PNG). La colocación es manual y no representa una prueba de ajuste o talla real.</p>
+        <p class="editor-disclaimer">Prototipo actual: detecta puntos corporales y permite ajustar la pieza, pero todavía no transforma la prenda para adaptarla al cuerpo. La prueba generativa realista con IA requiere conectar y validar un motor especializado.</p>
       </section>
     </section>
   </main>
@@ -108,7 +116,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="assets/js/supabase-config.js"></script>
   <script src="assets/js/products.js"></script>
-  <script src="assets/js/try-on.js?v=3"></script>
+  <script src="assets/js/try-on.js?v=4"></script>
   <script type="module" src="assets/js/try-on-vision.js?v=1"></script>
 </body>
 </html>
