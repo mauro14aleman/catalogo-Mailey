@@ -90,7 +90,7 @@
     }
     updateControls();
   }
-  window.MAILEY_TRYON = { getSnapshot: () => ({ photo:state.photo, productImage:state.productImage, category:currentCategory(), selected:state.selected }) };
+  window.MAILEY_TRYON = { getSnapshot: () => ({ photo:state.photo, productImage:state.productImage, category:currentCategory(), selected:state.selected, consent:state.consent }) };
   function loadPhoto(file){
     if(!file)return;
     if(!/^image\/(jpeg|png|webp)$/.test(file.type)){setMessage("Formato no válido. Utiliza JPG, PNG o WebP.");$("personPhoto").value="";return;}
