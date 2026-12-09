@@ -23,8 +23,8 @@
     <section class="tryon-intro">
       <p class="eyebrow">MAILEY · EXPERIENCIA VIRTUAL</p>
       <h1>Tu estilo,<br><em>a tu manera.</em></h1>
-      <p>Combina una fotografía tuya con una pieza de nuestra colección. Ajusta su posición y guarda tu composición.</p>
-      <div class="tryon-promise"><span>✦</span> El ajuste manual se realiza en tu dispositivo. Para crear una imagen con ChatGPT, tú decides qué fotografías compartir desde tu cuenta.</div>
+      <p>Combina tu fotografía con la versión transparente de una pieza MAILEY. Ajusta su posición y guarda tu composición.</p>
+      <div class="tryon-promise"><span>✦</span> La composición se realiza localmente en tu dispositivo. Las fotografías no se envían a un servicio de generación.</div>
     </section>
 
     <section class="tryon-workspace" aria-label="Probador virtual MAILEY">
@@ -84,7 +84,7 @@
             <button id="removePhoto" type="button" class="remove-photo">Quitar fotografía</button>
           </div>
           <label class="privacy-check"><input id="photoConsent" type="checkbox"> Confirmo que tengo permiso para utilizar esta fotografía. Es necesario aceptar para componerla.</label>
-          <div class="tryon-note"><strong>Privacidad primero.</strong><br>El ajuste manual se realiza en tu dispositivo. Si eliges ChatGPT, saldrás de MAILEY y adjuntarás manualmente las imágenes en tu cuenta. El tratamiento de esas imágenes queda sujeto a la configuración y políticas de ChatGPT.</div>
+          <div class="tryon-note"><strong>Privacidad primero.</strong><br>Tu fotografía permanece en este dispositivo durante la composición. MAILEY utiliza un PNG transparente preparado previamente para cada producto.</div>
         </section>
       </div>
 
@@ -115,20 +115,19 @@
             <select id="blendControl" disabled><option value="source-over">Normal · PNG transparente</option><option value="multiply">Multiplicar · fondo claro</option></select>
           </div>
           <div class="editor-actions">
-            <button type="button" class="editor-button editor-ai" id="generateVton" hidden disabled>✦ Preparar imagen con ChatGPT</button>
+            
             <button type="button" class="editor-button" id="autoPosition" disabled>Detectar posición</button>
             <button type="button" class="editor-button" id="resetPlacement" disabled>Restablecer</button>
             <button type="button" class="editor-button editor-primary" id="downloadResult" disabled>↓ Guardar imagen</button>
           </div>
         </div>
         <p id="tryonMessage" class="tryon-message" role="status" aria-live="polite">Selecciona una pieza y carga tu fotografía para comenzar.</p>
-        <section class="vton-result" id="chatgptHandoff" aria-label="Generar con ChatGPT"><h3>Genera tu imagen con tu cuenta de ChatGPT</h3><p>Prepara las instrucciones, adjunta allí tu fotografía y la foto original del producto, genera la imagen y vuelve aquí para cargar el resultado.</p><div class="editor-actions"><button type="button" class="editor-button editor-ai" id="openChatGPT" disabled>↗ Abrir ChatGPT y copiar instrucciones</button><a id="productOriginalLink" class="editor-button" href="#" target="_blank" rel="noopener" hidden>Ver foto original del producto</a></div><label for="chatgptResultFile">1. Carga aquí la imagen que generaste</label><input id="chatgptResultFile" type="file" accept="image/png,image/jpeg,image/webp"><p id="chatgptFlowStatus" class="tryon-message" role="status" aria-live="polite">Primero selecciona una pieza y tu fotografía.</p><div id="chatgptPreviewWrap" class="hidden"><img id="chatgptPreview" alt="Imagen generada con ChatGPT" style="display:block;max-width:100%;max-height:620px;margin:16px auto;object-fit:contain"><div class="editor-actions"><button type="button" class="editor-button editor-primary" id="downloadChatGPTResult" disabled>↓ Descargar resultado</button><button type="button" class="editor-button" id="clearChatGPTResult">Quitar resultado</button></div></div></section>
         <section class="vton-result hidden" id="vtonResult" aria-live="polite">
           <h3>Resultado generado por MAILEY AI</h3>
           <img id="vtonResultImage" alt="Resultado de prueba virtual generada">
           <a id="vtonDownload" class="editor-button editor-primary" download="MAILEY-prueba-virtual.png">Guardar resultado</a>
         </section>
-        <p class="vton-privacy">MAILEY no envía automáticamente tus fotografías a ChatGPT. Tú las adjuntas directamente en ChatGPT, bajo tu propia cuenta. Al volver, el resultado se previsualiza localmente en este navegador; no se guarda en Supabase ni se publica automáticamente.</p>
+        <p class="vton-privacy">La composición se procesa en tu navegador. La imagen final se descarga en tu dispositivo; no se guarda ni se publica automáticamente.</p>
         <p class="editor-disclaimer">Prototipo actual: detecta puntos corporales y permite ajustar la pieza, pero todavía no transforma la prenda para adaptarla al cuerpo. La prueba generativa realista con IA requiere conectar y validar un motor especializado.</p>
       </section>
     </section>
@@ -139,8 +138,8 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="assets/js/supabase-config.js"></script>
   <script src="assets/js/products.js"></script>
-  <script src="assets/js/try-on.js?v=5"></script>
+  <script src="assets/js/try-on.js?v=transparent-assets-1"></script>
   <script type="module" src="assets/js/try-on-vision.js?v=1"></script>
-  <script src="assets/js/mailey-chatgpt-flow.js?v=1"></script>
+  
 </body>
 </html>
