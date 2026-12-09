@@ -111,7 +111,7 @@
     if(cfg.url&&cfg.anonKey&&window.supabase){
       try{
         const client=window.supabase.createClient(cfg.url,cfg.anonKey);
-        const {data,error}=await client.from("catalog_products").select("id,code,category,name,detail,price,image_url,gallery,description,availability,tryon_image_url,created_at").order("created_at",{ascending:false});
+        const {data,error}=await client.from("catalog_products").select("*").order("created_at",{ascending:false});
         if(!error&&Array.isArray(data)&&data.length)state.products=data.map(normalize);
       }catch(error){console.warn("MAILEY AI: se utiliza el catálogo local.",error);}
     }
