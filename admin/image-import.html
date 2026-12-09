@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#183b31">
+<title>MAILEY · Importar imagen generada</title>
+<style>
+:root{--green:#183b31;--wine:#963b4a;--gold:#b99a5b;--cream:#f7f3eb;--ink:#342d29}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:760px;margin:0 auto;padding:28px 16px 60px}.brand{font:600 25px Georgia,serif;letter-spacing:5px;color:var(--green);text-decoration:none}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}.tag{font-size:11px;color:#827867;letter-spacing:1px}
+.card{background:#fff;border:1px solid #e6ddcf;padding:clamp(18px,4vw,30px);box-shadow:0 12px 35px #3a2d190d}
+h1{font:500 clamp(30px,7vw,42px)/1.1 Georgia,serif;color:var(--green);margin:8px 0 10px}p{color:#71685d}.intro{font-size:14px}
+label{display:block;font-size:12px;font-weight:650;color:#62584d;margin:17px 0 7px}
+input,select{width:100%;padding:13px;border:1px solid #d9cebd;background:#fff;color:var(--ink);font:14px system-ui;border-radius:2px}
+input[type=file]{padding:10px}button{border:0;background:var(--wine);color:white;padding:14px 18px;font-weight:700;font-size:13px;width:100%;margin-top:20px;cursor:pointer}button:disabled{opacity:.5;cursor:wait}
+.note{font-size:12px;background:#f4f0e7;padding:13px;border-left:3px solid var(--gold);margin-top:18px}.warning{background:#fff4ed;border-color:#bd7652}
+#preview{display:none;max-width:100%;max-height:360px;object-fit:contain;margin:14px auto 0;border:1px solid #e8e0d5}
+#status{font-size:13px;min-height:22px;margin-top:16px;overflow-wrap:anywhere}.success{color:#17633f}.error{color:#a12636}
+#result{display:none;background:#f3f7f1;padding:14px;margin-top:14px;font-size:13px;overflow-wrap:anywhere}a{color:var(--green)}
+small{font-size:11px;color:#8b8175}
+</style>
+</head>
+<body>
+<main>
+<header><a class="brand" href="../">MAILEY</a><span class="tag">HERRAMIENTA PRIVADA · BETA</span></header>
+<section class="card">
+<p class="tag">CHATGPT → MAILEY · IMAGE BRIDGE</p>
+<h1>Importar imagen generada</h1>
+<p class="intro">Carga aquí una imagen que hayas generado y aprobado en ChatGPT. MAILEY la guardará como un archivo nuevo en una rama de pruebas de GitHub, sin reemplazar la fotografía original del producto.</p>
+<form id="uploadForm">
+<label for="token">Token temporal de GitHub</label>
+<input id="token" type="password" autocomplete="off" placeholder="github_pat_…" required>
+<small>Se usa solo en esta pestaña. No se guarda en cookies, localStorage ni en el repositorio.</small>
+<label for="image">Imagen generada (JPG, PNG o WebP)</label>
+<input id="image" type="file" accept="image/jpeg,image/png,image/webp" required>
+<img id="preview" alt="Vista previa de la imagen seleccionada">
+<label for="product">Nombre o código del producto</label>
+<input id="product" type="text" maxlength="70" placeholder="Ej. Anillo dorado A-014" required>
+<label for="kind">Tipo de imagen</label>
+<select id="kind"><option value="try-on">Prueba virtual</option><option value="campaign">Fotografía comercial</option><option value="editorial">Imagen editorial</option></select>
+<button id="submit" type="submit">Guardar imagen en rama de pruebas</button>
+</form>
+<p id="status" role="status" aria-live="polite">Selecciona una imagen para comenzar.</p>
+<div id="result"></div>
+<div class="note"><strong>Destino:</strong> <code>assets/generated/</code> en la rama <code>feature/mailey-chatgpt-image-bridge</code>. Esta primera versión no publica automáticamente en el catálogo.</div>
+<div class="note warning"><strong>Seguridad:</strong> crea un Fine-grained Personal Access Token limitado a este repositorio, con permiso Contents: Read and write y fecha de expiración corta. No uses un token clásico ni permisos de administración. Aunque no lo almacenamos, el token está disponible en la memoria de esta página mientras la pestaña está abierta. Revócalo al terminar las pruebas si prefieres no conservarlo.</div>
+</section>
+</main>
+<script src="../assets/js/mailey-image-bridge.js?v=1"></script>
+</body></html>
