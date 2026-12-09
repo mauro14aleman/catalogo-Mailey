@@ -16,7 +16,7 @@
   }
   function updateReady() {
     const s = snapshot();
-    const ready = !!(s && s.photo && s.productImage && s.selected);
+    const ready = !!(s && s.photo && s.productImage && s.selected && s.consent);
     openButton.disabled = !ready;
     const productLink = $("productOriginalLink");
     if (s && s.selected && s.selected.image) {
@@ -27,7 +27,7 @@
       productLink.removeAttribute("href");
     }
   }
-  const observer = new MutationObserver(updateReady);
+  window.addEventListener("mailey:tryon-updated", updateReady);\n  const observer = new MutationObserver(updateReady);
   const sourceButton = $("generateVton");
   if (sourceButton) observer.observe(sourceButton, {attributes:true, attributeFilter:["disabled"]});
   document.querySelectorAll(".tryon-tab").forEach(button => button.addEventListener("click", updateReady));
