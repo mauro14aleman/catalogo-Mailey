@@ -57,7 +57,7 @@
   }
   function updateControls(){
     const ready=!!(state.photo&&state.productImage&&state.consent);
-    ["scaleControl","rotateControl","opacityControl","blendControl","autoPosition","resetPlacement","downloadResult"].forEach(id=>$(id).disabled=!ready||!state.consent);
+    ["scaleControl","rotateControl","opacityControl","blendControl","autoPosition","resetPlacement","downloadResult","generateVton"].forEach(id=>{if($(id))$(id).disabled=!ready||!state.consent;});
     $("scaleValue").textContent=Math.round(state.scale*100)+"%";
     $("rotateValue").textContent=Math.round(state.rotation)+"°";
     $("opacityValue").textContent=Math.round(state.opacity*100)+"%";
@@ -90,6 +90,7 @@
     }
     updateControls();
   }
+  window.MAILEY_TRYON = { getSnapshot: () => ({ photo:state.photo, productImage:state.productImage, category:currentCategory(), selected:state.selected }) };
   function loadPhoto(file){
     if(!file)return;
     if(!/^image\/(jpeg|png|webp)$/.test(file.type)){setMessage("Formato no válido. Utiliza JPG, PNG o WebP.");$("personPhoto").value="";return;}
