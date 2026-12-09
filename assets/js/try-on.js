@@ -128,10 +128,14 @@
     renderProducts();renderSelected();draw();setMessage("Categoría actualizada. Selecciona una pieza de MAILEY.");
   }));
   $("productSearch").addEventListener("input",renderProducts);
-  $("personPhoto").addEventListener("change",event=>loadPhoto(event.target.files&&event.target.files[0]));
+  ["cameraPhoto","galleryPhoto"].forEach(id=>$(id).addEventListener("change",event=>{
+    const file=event.target.files&&event.target.files[0];
+    if(file)loadPhoto(file);
+    event.target.value="";
+  }));
   $("removePhoto").addEventListener("click",()=>{
     if(state.photoUrl)URL.revokeObjectURL(state.photoUrl);
-    state.photoUrl=null;state.photo=null;state.consent=$("photoConsent").checked=false;$("photoPreview").removeAttribute("src");$("photoPreviewWrap").classList.add("hidden");$("uploadZone").classList.remove("hidden");$("personPhoto").value="";draw();setMessage("Fotografía retirada del editor.");
+    state.photoUrl=null;state.photo=null;state.consent=$("photoConsent").checked=false;$("photoPreview").removeAttribute("src");$("photoPreviewWrap").classList.add("hidden");$("uploadZone").classList.remove("hidden");$("cameraPhoto").value="";$("galleryPhoto").value="";draw();setMessage("Fotografía retirada del editor.");
   });
   $("scaleControl").addEventListener("input",event=>{state.scale=Number(event.target.value)/100;draw();});
   $("rotateControl").addEventListener("input",event=>{state.rotation=Number(event.target.value);draw();});
@@ -143,7 +147,7 @@
     const button=$("autoPosition");
     button.disabled=true;
     button.textContent="Analizando foto…";
-    setMessage("La IA está detectando puntos de referencia en tu fotografía. El análisis se ejecuta en este dispositivo.");
+    setMessage("Detectando puntos de referencia corporales en este dispositivo. Esto no genera ni transforma la prenda.");
     try{
       if(!window.MAILEY_VISION)throw new Error("El módulo de visión aún está cargando. Espera unos segundos y vuelve a intentar.");
       const placement=await window.MAILEY_VISION.detect(state.photo,currentCategory());
@@ -156,7 +160,7 @@
     }catch(error){
       setMessage(error.message||"No se pudo analizar la fotografía. Puedes colocar la pieza manualmente.");
     }finally{
-      button.textContent="✦ Ajustar con IA";
+      button.textContent="Detectar posición";
       updateControls();
     }
   });
