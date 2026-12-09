@@ -31,3 +31,18 @@ Importar desde un teléfono imágenes generadas y aprobadas en ChatGPT al reposi
 - Confirmar permisos del token, CORS de GitHub API y escritura de archivo.
 - Revisar imagen guardada desde la URL raw.
 - Probar expiración/revocación del token y errores de red.
+
+
+## Prueba con la cuenta propia de ChatGPT (flujo manual)
+
+La página `probador.html` incorpora un puente manual sin API ni credenciales:
+1. El cliente selecciona un producto y carga su fotografía.
+2. Confirma que tiene permiso para utilizar la fotografía.
+3. Pulsa **Abrir ChatGPT y copiar instrucciones**.
+4. En ChatGPT adjunta la fotografía personal y abre/adjunta la fotografía original del producto desde el enlace que ofrece MAILEY. Pega las instrucciones copiadas y genera la imagen.
+5. Descarga el resultado desde ChatGPT, vuelve al probador MAILEY y selecciónalo en **Carga aquí la imagen que generaste**.
+6. Revisa la vista previa y descarga el resultado.
+
+El resultado se conserva únicamente en la memoria/URL local del navegador durante esa visita. No se sube a GitHub, no se escribe en Supabase y no sustituye las fotografías originales del catálogo. El cliente utiliza su propia cuenta y está sujeto a sus límites y funciones disponibles.
+
+**Limitación de esta beta:** el intercambio no es automático. El cliente cambia entre MAILEY y ChatGPT y adjunta las dos imágenes manualmente. La integración oficial SIWC no se considera implementada en este prototipo.
