@@ -63,7 +63,7 @@
       return;
     }
     const prompt = buildPrompt(s);
-    const chatTab = window.open("https://chatgpt.com/", "_blank", "noopener");
+    const chatTab = window.open("https://chatgpt.com/", "_blank");\n    if (chatTab) chatTab.opener = null;
     try {
       await navigator.clipboard.writeText(prompt);
       status.textContent = "Instrucciones copiadas. En ChatGPT adjunta tu foto personal y la foto original del producto; pega las instrucciones y genera.";
