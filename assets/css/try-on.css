@@ -45,3 +45,8 @@
 
 .editor-ai{background:#e9eee7;border-color:#b8c7b5;color:var(--try-green);font-weight:700}
 .editor-ai:not(:disabled):hover{background:#dce7da;border-color:var(--try-green)}
+
+.photo-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.photo-action{min-height:145px}
+.photo-action input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+@media(max-width:520px){.photo-actions{grid-template-columns:1fr 1fr}.photo-action{padding:12px 8px;min-height:135px}.photo-action strong{font-size:15px}.photo-action small{font-size:8px}}
