@@ -34,14 +34,14 @@
     const lines=text.split(/\r?\n/);
     for(let i=0;i<lines.length;i++){
       if(lines[i].startsWith("event: error")) throw new Error("El motor de IA reportó un error al procesar las fotografías.");
-      if(lines[i].startsWith("event: complete")||lines[i].startsWith("event: generating")){
+      if(lines[i].startsWith("event: complete")){
         const dataLine=lines.slice(i+1).find(line=>line.startsWith("data:"));
         if(dataLine){
           const payload=JSON.parse(dataLine.slice(5).trim());
           if(Array.isArray(payload)&&payload[0]){
             const item=payload[0];
             if(item.url) return item.url.startsWith("http")?item.url:SPACE+item.url;
-            if(item.path) return SPACE+"/gradio_api/file="+encodeURIComponent(item.path);
+            if(item.path) return SPACE+"/gradio_api/file="+item.path.split("/").map(encodeURIComponent).join("/");
           }
         }
       }
