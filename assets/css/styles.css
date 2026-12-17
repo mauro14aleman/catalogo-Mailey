@@ -154,3 +154,22 @@ body{background:var(--paper);color:var(--ink)}
  .site-footer>.holiday-decoration--footer{left:0;right:auto;bottom:78px;width:100px;height:70px;opacity:.08}
  .modal>.holiday-decoration--modal{top:8px;left:2px;right:auto;width:85px;height:80px;opacity:.45}
 }
+
+
+/* Eliminar el adorno en forma de diamante/estrella de las tarjetas de producto */
+.product::before,.product::after{content:none!important;display:none!important}
+@media(max-width:620px){.product::before,.product::after{content:none!important;display:none!important}}
+
+/* Zoom de fotografías en la ficha de producto */
+.detail-image{cursor:zoom-in}
+.detail-image:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.image-zoom{position:fixed;inset:0;z-index:100;background:rgba(15,15,15,.97);display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none}
+.image-zoom.hidden{display:none!important}
+.zoom-photo{max-width:94vw;max-height:88vh;width:auto;height:auto;object-fit:contain;transform-origin:center center;user-select:none;-webkit-user-drag:none;touch-action:none;cursor:grab}
+.zoom-photo:active{cursor:grabbing}
+.zoom-close,.zoom-control{position:absolute;z-index:2;border:1px solid rgba(255,255,255,.5);background:rgba(20,20,20,.7);color:white;width:44px;height:44px;border-radius:50%;font-size:27px;display:grid;place-items:center;cursor:pointer}
+.zoom-close{top:18px;right:18px;font-size:32px}
+.zoom-control{right:20px}
+.zoom-in{bottom:82px}.zoom-out{bottom:26px}
+.zoom-hint{position:absolute;bottom:18px;left:18px;color:#fff;opacity:.72;font-size:11px;letter-spacing:.3px;pointer-events:none}
+@media(max-width:620px){.zoom-photo{max-width:100vw;max-height:84vh}.zoom-close{top:12px;right:12px}.zoom-control{right:12px}.zoom-in{bottom:76px}.zoom-out{bottom:22px}.zoom-hint{bottom:24px;left:12px;font-size:10px}}

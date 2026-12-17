@@ -27,6 +27,13 @@ function openProduct(p){
  const message=encodeURIComponent("Hola, MAILEY. ❤️ Estoy interesado/a en este producto:\n- Producto: "+p.name+"\n- Código: "+(p.code||"Consultar")+"\n- Precio: "+price+"\n¿Podrían brindarme más información para realizar mi compra?");
  const photos=p.gallery&&p.gallery.length?p.gallery:[p.image];
  document.getElementById("detail").innerHTML='<div class="detail-gallery">'+photos.filter(Boolean).map(src=>'<img class="detail-image" src="'+encodeURI(src)+'" alt="'+escapeHtml(p.name)+'">').join("")+'</div><div class="detail-info"><p class="eyebrow">DETALLES MAILEY</p><p class="cat">'+escapeHtml(p.category)+' · '+escapeHtml(p.code||"")+'</p><h2>'+escapeHtml(p.name)+'</h2><p class="detail-description">'+escapeHtml(p.detail)+'. '+escapeHtml(p.description)+'</p><p class="availability">Disponibilidad: '+escapeHtml(p.availability)+'</p><p class="detail-price">'+price+'</p><a class="btn btn-gold whatsapp-btn" target="_blank" rel="noopener" href="https://wa.me/50586654750?text='+message+'">Consultar este producto por WhatsApp ↗</a></div>';
+ document.querySelectorAll("#detail .detail-image").forEach(image=>{
+  image.setAttribute("tabindex","0");
+  image.setAttribute("role","button");
+  image.setAttribute("aria-label","Ampliar fotografía: "+p.name);
+  image.addEventListener("click",()=>openMaileyZoom(image.src,image.alt));
+  image.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();openMaileyZoom(image.src,image.alt)}});
+ });
  document.getElementById("modal").classList.remove("hidden");document.body.classList.add("modal-open");
 }
 function closeProduct(){document.getElementById("modal").classList.add("hidden");document.body.classList.remove("modal-open")}
@@ -34,7 +41,7 @@ document.getElementById("filters").onclick=e=>{if(e.target.dataset.cat){category
 search.oninput=render;
 document.getElementById("close").onclick=closeProduct;
 document.getElementById("modal").onclick=e=>{if(e.target.id==="modal")closeProduct()};
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeProduct()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){const zoom=document.getElementById("mailey-image-zoom");if(zoom&&!zoom.classList.contains("hidden"))closeMaileyZoom();else closeProduct()}});
 document.getElementById("menu").onclick=()=>{const nav=document.getElementById("nav");nav.classList.toggle("open");document.getElementById("menu").setAttribute("aria-expanded",String(nav.classList.contains("open")))};
 document.getElementById("year").textContent=new Date().getFullYear();
 
@@ -74,3 +81,46 @@ if(maileyAudio){
 }
 
 render();loadLiveProducts().then(render);
+
+
+// Visor de fotografía ampliada MAILEY
+let maileyZoomScale=1,maileyZoomX=0,maileyZoomY=0;
+const maileyZoomPointers=new Map();
+let maileyZoomStartDistance=0,maileyZoomStartScale=1,maileyZoomPanStart=null;
+function ensureMaileyZoom(){
+ let viewer=document.getElementById("mailey-image-zoom");
+ if(viewer)return viewer;
+ viewer=document.createElement("div");
+ viewer.id="mailey-image-zoom";viewer.className="image-zoom hidden";
+ viewer.innerHTML='<button class="zoom-close" type="button" aria-label="Cerrar ampliación">×</button><button class="zoom-control zoom-out" type="button" aria-label="Alejar">−</button><button class="zoom-control zoom-in" type="button" aria-label="Acercar">+</button><span class="zoom-hint">Pellizca para ampliar · Arrastra para explorar</span><img class="zoom-photo" alt="">';
+ document.body.appendChild(viewer);
+ viewer.querySelector(".zoom-close").addEventListener("click",closeMaileyZoom);
+ viewer.querySelector(".zoom-in").addEventListener("click",()=>setMaileyZoom(maileyZoomScale+.5));
+ viewer.querySelector(".zoom-out").addEventListener("click",()=>setMaileyZoom(maileyZoomScale-.5));
+ viewer.addEventListener("click",event=>{if(event.target===viewer)closeMaileyZoom()});
+ return viewer;
+}
+function openMaileyZoom(src,alt){
+ const viewer=ensureMaileyZoom(),photo=viewer.querySelector(".zoom-photo");
+ photo.src=src;photo.alt=alt||"Fotografía ampliada del producto";
+ maileyZoomScale=1;maileyZoomX=0;maileyZoomY=0;maileyZoomPointers.clear();
+ viewer.classList.remove("hidden");applyMaileyZoom();
+}
+function closeMaileyZoom(){const viewer=document.getElementById("mailey-image-zoom");if(viewer)viewer.classList.add("hidden");maileyZoomPointers.clear()}
+function setMaileyZoom(value){maileyZoomScale=Math.max(1,Math.min(4,value));if(maileyZoomScale===1){maileyZoomX=0;maileyZoomY=0}applyMaileyZoom()}
+function applyMaileyZoom(){const photo=document.querySelector("#mailey-image-zoom .zoom-photo");if(photo)photo.style.transform="translate("+maileyZoomX+"px,"+maileyZoomY+"px) scale("+maileyZoomScale+")"}
+document.addEventListener("wheel",event=>{const viewer=document.getElementById("mailey-image-zoom");if(!viewer||viewer.classList.contains("hidden")||!event.target.closest("#mailey-image-zoom"))return;event.preventDefault();setMaileyZoom(maileyZoomScale+(event.deltaY<0?.2:-.2))},{passive:false});
+document.addEventListener("pointerdown",event=>{
+ if(!event.target.matches("#mailey-image-zoom .zoom-photo"))return;
+ event.target.setPointerCapture(event.pointerId);
+ maileyZoomPointers.set(event.pointerId,{x:event.clientX,y:event.clientY});
+ if(maileyZoomPointers.size===1)maileyZoomPanStart={x:maileyZoomX,y:maileyZoomY,pointerX:event.clientX,pointerY:event.clientY};
+ if(maileyZoomPointers.size===2){const points=[...maileyZoomPointers.values()];maileyZoomStartDistance=Math.hypot(points[0].x-points[1].x,points[0].y-points[1].y);maileyZoomStartScale=maileyZoomScale}
+});
+document.addEventListener("pointermove",event=>{
+ if(!maileyZoomPointers.has(event.pointerId))return;
+ maileyZoomPointers.set(event.pointerId,{x:event.clientX,y:event.clientY});
+ if(maileyZoomPointers.size===1&&maileyZoomScale>1&&maileyZoomPanStart){maileyZoomX=maileyZoomPanStart.x+event.clientX-maileyZoomPanStart.pointerX;maileyZoomY=maileyZoomPanStart.y+event.clientY-maileyZoomPanStart.pointerY;applyMaileyZoom()}
+ if(maileyZoomPointers.size===2){const points=[...maileyZoomPointers.values()],distance=Math.hypot(points[0].x-points[1].x,points[0].y-points[1].y);setMaileyZoom(maileyZoomStartScale*distance/Math.max(1,maileyZoomStartDistance))}
+});
+["pointerup","pointercancel"].forEach(type=>document.addEventListener(type,event=>{maileyZoomPointers.delete(event.pointerId);if(!maileyZoomPointers.size)maileyZoomPanStart=null}));
