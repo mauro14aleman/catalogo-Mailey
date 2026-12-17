@@ -35,7 +35,7 @@ document.getElementById("filters").onclick=e=>{if(e.target.dataset.cat){category
 search.oninput=render;
 document.getElementById("close").onclick=closeProduct;
 document.getElementById("modal").onclick=e=>{if(e.target.id==="modal")closeProduct()};
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeProduct()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){const viewer=document.getElementById("mailey-image-zoom");if(viewer&&!viewer.classList.contains("hidden"))closeImageZoom();else closeProduct()}});
 document.getElementById("menu").onclick=()=>{const nav=document.getElementById("nav");nav.classList.toggle("open");document.getElementById("menu").setAttribute("aria-expanded",String(nav.classList.contains("open")))};
 document.getElementById("year").textContent=new Date().getFullYear();
 
